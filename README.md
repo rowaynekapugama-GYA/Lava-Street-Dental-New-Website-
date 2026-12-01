@@ -211,6 +211,16 @@ Added in v1.3.4 for the Google Ads campaign. Container **GTM-ML7789N3**.
 - **The render check** stops the build if a live page does not have exactly one GTM script and one
   noscript, or if a demo copy has any.
 
+### Google Search Console verification
+
+Added in v1.4.1. The ownership tag `<meta name="google-site-verification" content="flLWkKWD...">` goes in
+`<head>` on every page of the live domain, never on the demo address, previews or the dashboard. The value
+is in Site Settings > GYA > Tracking > Google Search Console verification (the whole HTML tag can be pasted
+there; only its content value is kept). Default in `site.config.mjs` (`tracking.gscVerification`); the build
+fills it into the dashboard once while the field is blank (`scripts/content-fixes.ts`). **Keep it after
+verifying:** Google re-checks it, and Search Console loses access if it disappears. The render check stops
+the build if a live page does not have it exactly once.
+
 ### dataLayer events
 
 Pushed by `public/assets/js/site.js`. No personal details are ever included (no names, emails, phone
@@ -269,9 +279,9 @@ DATABASE_URL=<empty test database> npx tsx scripts/qa-roundtrip.ts   seed, pull,
 - [ ] Editorial placeholders (the Dashboard's "Before opening day" list): wisdom tooth note, the "Compliance note (must appear on page):" label (still showing on Meet the Team). The support team portrait box is hidden since v1.4.0
 - [ ] Instagram and Facebook links once the accounts exist
 - [ ] Opening day: switch off Opening soon mode and agree the home page's booking wording or design
-- [ ] Search Console property and sitemap submitted
+- [ ] Search Console: verify the property with the HTML tag (on the live site from v1.4.1), then submit `https://lavastreetdental.com.au/sitemap.xml`
 - [ ] Privacy Policy updated for Google Tag Manager, Google Analytics and Google Ads (wording sent to the client with v1.3.4; it still says the site has no analytics or advertising tracking)
-- [ ] Google Ads team: tags and conversions built in GTM-ML7789N3, and no GA4 counted twice
+- [ ] Google Ads team: tags and conversions built in GTM-ML7789N3, and no GA4 counted twice (GA4 added and verified by 1 Dec 2026: keep Site Settings > Tracking > GA4 blank if it runs through the container)
 - [ ] info@lavastreetdental.com.au: when Dr Meg confirms it receives mail, switch on Email address is working (Site Settings, GYA), send a test enquiry, Publish website
 - [ ] Before the domain or Microsoft 365 moves from GoDaddy: pass on the DNS records in "If the domain or its DNS moves"
 - [ ] Headshots for Jaimee and Dilla: add in the dashboard once Dr Meg sends them for the website (they are not dentists; "Team photos" above)

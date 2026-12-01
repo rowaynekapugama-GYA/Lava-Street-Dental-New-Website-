@@ -14,7 +14,7 @@ import { bookingLink } from '../src/lib/staticSite'
 import { settingsFileFromGlobal } from '../src/sitekit/sync'
 import type { Part } from '../src/lib/parts'
 
-type Tracking = { ga4?: string | null; metaPixel?: string | null; gtmId?: string | null }
+type Tracking = { ga4?: string | null; metaPixel?: string | null; gtmId?: string | null; gscVerification?: string | null }
 
 /**
  * v1.3.4: Google Tag Manager for the Google Ads campaign. The live Site Settings come from the database,
@@ -40,12 +40,33 @@ async function applyGtmContainer(payload: Awaited<ReturnType<typeof getPayload>>
   }
   await payload.updateGlobal({
     slug: 'site-settings',
-    data: { tracking: { ga4: g?.tracking?.ga4 ?? '', metaPixel: g?.tracking?.metaPixel ?? '', gtmId: container } },
+    data: { tracking: { ...(g?.tracking ?? {}), ga4: g?.tracking?.ga4 ?? '', metaPixel: g?.tracking?.metaPixel ?? '', gtmId: container } } as never,
     depth: 0,
     overrideAccess: true,
     context: { skipTouch: true },
   })
   console.log(`[content-fixes] Google Tag Manager container ${container} added to Site Settings`)
+}
+
+/**
+ * v1.4.1: the Google Search Console HTML tag (1 Dec 2026). Filled into Site Settings > Tracking once while the
+ * field is blank, from site.config.mjs; a different value typed in the dashboard is left alone.
+ */
+async function applySearchConsoleTag(payload: Awaited<ReturnType<typeof getPayload>>) {
+  const value = String(DEFAULTS.tracking?.gscVerification || '').trim()
+  if (!value) { console.log('[content-fixes] Search Console verification: none in site.config.mjs, nothing to fill in'); return }
+  const g = (await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as { tracking?: Tracking }
+  const current = String(g?.tracking?.gscVerification || '').trim()
+  if (current === value) { console.log('[content-fixes] Search Console verification already in Site Settings'); return }
+  if (current) { console.log('[content-fixes] Search Console verification: Site Settings has a different value, left as it is'); return }
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    data: { tracking: { ga4: g?.tracking?.ga4 ?? '', metaPixel: g?.tracking?.metaPixel ?? '', gtmId: g?.tracking?.gtmId ?? '', gscVerification: value } } as never,
+    depth: 0,
+    overrideAccess: true,
+    context: { skipTouch: true },
+  })
+  console.log('[content-fixes] Search Console verification added to Site Settings')
 }
 
 type P = Awaited<ReturnType<typeof getPayload>>
@@ -169,6 +190,7 @@ async function main() {
     process.exit(0)
   }
   await applyGtmContainer(payload)
+  await applySearchConsoleTag(payload)
   await applyBookingLink(payload)
   await applyStaffBios(payload)
   await hideTeamPortraitBox(payload)

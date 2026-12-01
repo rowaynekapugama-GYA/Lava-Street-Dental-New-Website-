@@ -34,7 +34,7 @@ export type SettingsState = {
   hoursSchema: string[]
   paymentAccepted: string[]
   formRecipients: string[]
-  tracking: { ga4: string; metaPixel: string; gtmId: string }
+  tracking: { ga4: string; metaPixel: string; gtmId: string; gscVerification: string }
   features: { blog: boolean; beforeAfter: boolean }
 }
 
@@ -80,6 +80,9 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
   const set = (patch: Partial<SettingsState>) => { setS((x) => ({ ...x, ...patch })); setDirty(true) }
   const empty = (v: string | string[]) => (Array.isArray(v) ? !v.filter((x) => x.trim()).length : !v.trim())
   const ph = (v: string | string[], extra?: React.ReactNode) => (empty(v) ? <><span className="chip warn">{PH}</span> {extra}</> : extra)
+  // the whole Search Console tag can be pasted in: keep only its content value
+  const gscValue = (v: string) => (/content="([^"]+)"/.exec(v)?.[1] ?? v).trim()
+  const gscBad = !!s.tracking.gscVerification.trim() && !/^[A-Za-z0-9_-]{20,100}$/.test(gscValue(s.tracking.gscVerification))
   const gtmBad = !!s.tracking.gtmId.trim() && !/^GTM-[A-Z0-9]+$/.test(s.tracking.gtmId.trim().toUpperCase())
 
   async function save() {
@@ -90,6 +93,7 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
     }
     const badEmail = s.formRecipients.find((e) => e.trim() && !EMAIL.test(e.trim()))
     if (badEmail) { toast(`This address does not look right: ${badEmail}`, 'bad'); return }
+    if (isAdmin && gscBad) { toast('The Search Console verification should be the content value of its HTML tag.', 'bad'); return }
     if (isAdmin && gtmBad) { toast('The Google Tag Manager ID should look like GTM-ML7789N3.', 'bad'); return }
     setBusy(true)
     const lines = (a: string[]) => a.map((x) => x.trim()).filter(Boolean).map((line) => ({ line }))
@@ -104,7 +108,7 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
       Object.assign(body, {
         region: s.region.trim(), siteUrl: s.siteUrl.trim().replace(/\/+$/, ''), preOpening: s.preOpening, onlineBooking: s.onlineBooking, emailActive: s.emailActive, hoursSchema: lines(s.hoursSchema),
         paymentAccepted: lines(s.paymentAccepted), formRecipients: s.formRecipients.map((x) => x.trim()).filter(Boolean).map((email) => ({ email })),
-        tracking: { ga4: s.tracking.ga4.trim(), metaPixel: s.tracking.metaPixel.trim(), gtmId: s.tracking.gtmId.trim().toUpperCase() },
+        tracking: { ga4: s.tracking.ga4.trim(), metaPixel: s.tracking.metaPixel.trim(), gtmId: s.tracking.gtmId.trim().toUpperCase(), gscVerification: gscValue(s.tracking.gscVerification) },
       })
     }
     try {
@@ -196,6 +200,8 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
               <TextInput label="Meta Pixel ID" value={s.tracking.metaPixel} onChange={(v) => set({ tracking: { ...s.tracking, metaPixel: v } })} placeholder="Numbers only" />
               <TextInput id="gtmId" label="Google Tag Manager ID" value={s.tracking.gtmId} onChange={(v) => set({ tracking: { ...s.tracking, gtmId: v } })} placeholder="GTM-XXXXXXX"
                 help={gtmBad ? 'Use the container ID from Google Tag Manager: GTM- followed by letters and numbers.' : 'The Google Ads container. Blank turns it off, but the next build puts GTM-ML7789N3 back unless GYA also removes it from the code.'} />
+              <TextInput id="gscVerification" label="Google Search Console verification" value={s.tracking.gscVerification} onChange={(v) => set({ tracking: { ...s.tracking, gscVerification: v } })} placeholder="Paste the HTML tag or its content value"
+                help={gscBad ? 'Paste the HTML tag from Search Console, or just the long value inside content="...".' : 'Proves to Google that the practice owns the website. Live domain only. Keep it after verifying, or Search Console loses access.'} />
             </div>
             <p className="help">Added to every page of the live domain only once filled in, never to the demo address, previews or this dashboard. The privacy policy names Google; add Meta to it before switching the Pixel on. If Google Tag Manager also loads GA4, clear the GA4 field here so page views are not counted twice.</p>
           </Panel>

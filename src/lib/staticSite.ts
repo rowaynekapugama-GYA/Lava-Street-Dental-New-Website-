@@ -7,7 +7,7 @@
  *    anything whose value is empty is hidden.
  * 3. Canonical, Open Graph and Twitter tags go in place of the <!-- @seo --> marker, plus the Dentist
  *    structured data on the home, contact and location pages.
- * 4. Google Tag Manager, GA4 and the Meta Pixel are added only when their IDs are set. The demo and preview
+ * 4. Google Tag Manager, GA4, the Meta Pixel and the Search Console verification tag are added only when set. The demo and preview
  *    copies and the dashboard preview take them out again (stripTracking), so only the live domain loads them.
  *
  * Two switches from Site Settings act on the page before step 2 (v1.4.0), so they work on whatever wording
@@ -235,6 +235,12 @@ export const gtmIdOf = (t: { gtmId?: string } | undefined) => {
   return GTM_ID_RE.test(id) ? id : ''
 }
 
+/** The Search Console verification value from Site Settings, or '' when blank or not a plausible value. */
+export const gscVerificationOf = (t: { gscVerification?: string } | undefined) => {
+  const v = String(t?.gscVerification || '').trim()
+  return /^[A-Za-z0-9_-]{20,100}$/.test(v) ? v : ''
+}
+
 /** Google Tag Manager for the top of <head>: the snippet Google issues for new containers, as supplied. */
 export function gtmHead(id: string): string {
   return `<script async src="https://www.googletagmanager.com/gtm.js?id=${id}"></script>\n`
@@ -261,6 +267,8 @@ export function stripTracking(html: string): string {
     .replace(/<noscript><iframe src="https:\/\/www\.googletagmanager\.com\/ns\.html[^"]*"[^>]*><\/iframe><\/noscript>\n?/g, '')
     .replace(/<script async src="https:\/\/www\.googletagmanager\.com\/gtag\/js[^"]*"><\/script>\n?<script>window\.dataLayer[\s\S]*?<\/script>\n?/g, '')
     .replace(/<script>!function\(f,b,e,v,n,t,s\)[\s\S]*?<\/script>\n?/g, '')
+    // and the Search Console ownership tag (v1.4.1): it belongs to the live domain only
+    .replace(/<meta name="google-site-verification"[^>]*>\n?/g, '')
 }
 
 /** GA4 and the Meta Pixel, only when their IDs are filled in (Site Settings, GYA only). */
@@ -290,6 +298,9 @@ export function finishPage(template: string, page: Page, s: SiteSettings, errors
     if (!SEO_MARK.test(html)) errors?.push(`${page.file}: missing the <!-- @seo --> marker in <head>`)
     html = html.replace(SEO_MARK, () => seoBlock(html, page, s, ctx))
   }
+  // Google Search Console ownership tag (v1.4.1), in <head> with the other site tags
+  const gsc = gscVerificationOf(s.tracking)
+  if (gsc) html = html.replace('</head>', `<meta name="google-site-verification" content="${gsc}">\n</head>`)
   const tags = analyticsTags(s.tracking)
   if (tags) html = html.replace('</head>', `${tags}</head>`)
   // Google Tag Manager: first thing in <head>, and the noscript straight after <body> opens

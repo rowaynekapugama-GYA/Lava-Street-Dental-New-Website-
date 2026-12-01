@@ -55,6 +55,10 @@ export const SiteSettings: GlobalConfig = {
           name: 'gtmId', type: 'text', label: 'Google Tag Manager ID',
           validate: (v: unknown) => !v || /^GTM-[A-Z0-9]+$/.test(String(v).trim()) || 'Use the container ID from Google Tag Manager, for example GTM-ML7789N3.',
         },
+        {
+          name: 'gscVerification', type: 'text', label: 'Google Search Console verification',
+          validate: (v: unknown) => !v || /^[A-Za-z0-9_-]{20,100}$/.test(String(v).trim()) || 'Use the content value from the Search Console HTML tag (letters, numbers, - and _).',
+        },
       ],
     },
     {

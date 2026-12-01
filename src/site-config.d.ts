@@ -20,7 +20,7 @@ declare module '*/site.config.mjs' {
     onlineBooking: boolean
     emailActive: boolean
     healthFunds: string
-    tracking: { ga4: string; metaPixel: string; gtmId: string }
+    tracking: { ga4: string; metaPixel: string; gtmId: string; gscVerification: string }
     formRecipients: string[]
     features: { blog: boolean; beforeAfter: boolean }
   }

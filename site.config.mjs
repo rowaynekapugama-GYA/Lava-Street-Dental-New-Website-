@@ -130,7 +130,9 @@ export default {
   // Tracking, added to every page of the live domain only when filled in (GYA only in the dashboard).
   // gtmId: the Google Ads container (v1.3.4). The build also fills it into the dashboard when the field
   // there is blank (scripts/content-fixes.ts), so to remove GTM, blank it here and in the dashboard.
-  tracking: { ga4: "", metaPixel: "", gtmId: "GTM-ML7789N3" },
+  // gscVerification: the Google Search Console HTML tag's content value (v1.4.1, 1 Dec 2026), filled into
+  // the dashboard the same way while blank. It goes on the live domain only.
+  tracking: { ga4: "", metaPixel: "", gtmId: "GTM-ML7789N3", gscVerification: "flLWkKWD5U2eu4IYqtxz79qpaY_W4cLuyFk1tpxLv54" },
   // Form emails go to these. Empty uses FORM_TO, then the fallback list in src/forms/mail.ts.
   formRecipients: [],
   // Dashboard features that need an approved design before they are switched on.

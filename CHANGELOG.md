@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-01: Google Search Console verification tag (v1.4.1)
+
+- The Search Console HTML tag (`google-site-verification`) is in `<head>` on every page of the live domain,
+  not on the demo address, previews or the dashboard. New field Site Settings > Tracking > Google Search
+  Console verification (GYA only, validated; the whole tag can be pasted), default in `site.config.mjs`,
+  filled into the dashboard once while blank. Migration `20261201_111345_search_console_verification`
+  (`IF NOT EXISTS`). The render step checks it is on each live page exactly once. Nothing else changes.
+
 ## 2026-11-24: booking portal, staff bios, email switch (v1.4.0)
 
 From Dr Meg's email of 23 Nov 2026.

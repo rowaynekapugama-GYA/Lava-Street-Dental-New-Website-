@@ -21,7 +21,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { getChrome, getPages, getRedirects, getSeoDefaults } from '../src/lib/content'
 import { getSettings } from '../src/lib/site'
-import { bookingLink, gtmIdOf, publicEmail, siteOrigin, stripTracking, urlFor } from '../src/lib/staticSite'
+import { bookingLink, gscVerificationOf, gtmIdOf, publicEmail, siteOrigin, stripTracking, urlFor } from '../src/lib/staticSite'
 import { renderPageHtml } from '../src/dashboard/render'
 
 const root = process.cwd()
@@ -147,8 +147,14 @@ for (const page of pages) {
 // Google Tag Manager: exactly once per live page when the container ID is set, never on the demo copies
 const gtm = gtmIdOf(settings.tracking)
 if (String(settings.tracking?.gtmId || '').trim() && !gtm) errors.push(`Site Settings: Google Tag Manager ID must look like GTM-XXXXXXX (got "${settings.tracking.gtmId}")`)
+// Search Console verification (v1.4.1): once on every live page when set, never on the demo copies
+const gsc = gscVerificationOf(settings.tracking)
+if (String(settings.tracking?.gscVerification || '').trim() && !gsc) errors.push(`Site Settings: the Search Console verification value looks wrong (got "${settings.tracking.gscVerification}")`)
 for (const [rel, s] of files) {
   if (!rel.endsWith('.html')) continue
+  const metas = (s.match(/<meta name="google-site-verification"/g) || []).length
+  const wantMeta = gsc && !rel.startsWith(`${DEMO}/`) ? 1 : 0
+  if (metas !== wantMeta) errors.push(`${rel}: ${metas} Search Console verification tags (expected ${wantMeta})`)
   const heads = (s.match(/googletagmanager\.com\/gtm\.js\?id=/g) || []).length
   const noscripts = (s.match(/googletagmanager\.com\/ns\.html\?id=/g) || []).length
   const want = gtm && !rel.startsWith(`${DEMO}/`) ? 1 : 0
@@ -210,6 +216,7 @@ console.log(`sitemap.xml: ${seo.noindexSite ? 0 : indexed.length} URLs   robots.
 console.log(`demo and preview addresses: ${pages.length} noindex copies in ${DEMO}/, empty sitemap, crawlable robots.txt, no tracking`)
 console.log(`Online booking: ${portal ? `on, ${bookingButtonCount} buttons open ${portal} in a new tab` : `off, booking buttons follow opening-soon mode (${settings.preOpening ? 'Join the waitlist' : 'the contact page'})`}`)
 console.log(`Email address: ${hiddenEmail ? `${hiddenEmail} is switched off and hidden on every page` : publicEmail(settings) ? `${publicEmail(settings)} shown` : 'none set'}`)
+console.log(`Search Console verification: ${gsc ? `on all ${pages.length} pages of ${new URL(origin).host}` : 'off (none in Site Settings)'}`)
 console.log(`Google Tag Manager: ${gtm ? `${gtm} on all ${pages.length} pages of ${new URL(origin).host}` : 'off (no container ID in Site Settings)'}`)
 if (notices.length) {
   console.log(`\nContent notices: ${notices.length} editorial placeholder(s) still visible, for the client to supply:`)
