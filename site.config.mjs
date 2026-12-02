@@ -66,14 +66,28 @@ export default {
   // for example ["Mo-Th 08:00-17:30", "Fr 08:00-16:00"]. Leave empty to omit.
   hoursSchema: ["Mo,Tu,We,Fr 08:30-17:30", "Th 11:00-19:00"],
 
-  // Shown in the homepage hero line and the opening timeline.
-  openingDate: "December 2026",
+  // Shown in the homepage hero line and the opening timeline ({{openingDate}}),
+  // as words. v1.5.0: the practice opens on Wednesday 16 December 2026.
+  openingDate: "16 December 2026",
 
-  // Pre-opening mode. While true, booking buttons read "Join the waitlist"
-  // and copy describes the practice as opening in December 2026. When the
-  // practice opens, set this to false: every button and sentence switches
-  // back to its open-practice wording (for example "Book an appointment")
-  // with no page edits.
+  // Opening day (v1.5.0), as a date (YYYY-MM-DD). From this day, counted in
+  // Melbourne time, every build renders the site as an open practice: the
+  // wording inside {{#preOpening}} goes and the {{^preOpening}} wording shows.
+  // A daily Vercel Cron (/api/cron/opening-day) asks for a fresh build the
+  // first time this changes, so nobody has to press Publish website at midnight.
+  openingDay: "2026-12-16",
+
+  // Which mode is in force (v1.5.0, GYA only in the dashboard):
+  //   "auto"  follow openingDay above (before it: opening soon, from it: open).
+  //           With no openingDay, preOpening below decides, as before v1.5.0.
+  //   "soon"  opening soon, whatever the date (manual override).
+  //   "open"  open, whatever the date (manual override).
+  openingMode: "auto",
+
+  // Pre-opening mode, as before v1.5.0. Only used while openingMode is "auto"
+  // and openingDay is empty. Since v1.5.0 there is no waitlist: booking
+  // buttons always open the booking portal (or the contact page when online
+  // booking is off), in either mode.
   preOpening: true,
 
   // Payments, for the JSON-LD paymentAccepted field. The on-page wording
@@ -87,8 +101,9 @@ export default {
     google: "",
   },
 
-  // Waitlist and enquiry forms post to /api/waitlist/ and /api/enquiry/
-  // (src/app/api), which keep each sign-up in the dashboard and send email
+  // The contact form posts to /api/enquiry/ (src/app/api), which keeps each
+  // enquiry in the dashboard (Signups) and sends email. /api/waitlist/ still
+  // answers (v1.5.0) but no page uses it; old sign-ups stay in Signups. Both send email
   // through the SMTP2GO API. The API key, sender and recipients are Vercel
   // environment variables (SMTP2GO_API_KEY, FORM_FROM, FORM_TO), with
   // fallbacks in src/forms/mail.ts. Recipients can also be set in the
@@ -120,10 +135,10 @@ export default {
   // (scripts/content-fixes.ts); a different link typed in the dashboard is kept.
   bookingUrl: "https://app.principle.dental/portal/booking/Lp8f7z5YyIlPS9W1TYPQ",
   // Online booking switch (v1.4.0, GYA only in the dashboard), separate from
-  // preOpening. true, with a link above: every booking button reads as it does for
-  // an open practice ("Book an appointment") and opens the portal in a new tab.
-  // false, or no link: buttons follow preOpening as before (waitlist form, or the
-  // contact page once open). Nothing else about opening-soon mode changes.
+  // preOpening. true, with a link above: every booking button opens the portal in
+  // a new tab ("Book now" in the header and mobile menu, its own Book wording in
+  // the page). false, or no link: the same buttons go to the contact page
+  // (v1.5.0: the waitlist form is gone, so they never go to it).
   onlineBooking: true,
   // Health funds and HICAPS wording. Leave empty until the practice confirms it.
   healthFunds: "",
@@ -135,6 +150,9 @@ export default {
   tracking: { ga4: "", metaPixel: "", gtmId: "GTM-ML7789N3", gscVerification: "flLWkKWD5U2eu4IYqtxz79qpaY_W4cLuyFk1tpxLv54" },
   // Form emails go to these. Empty uses FORM_TO, then the fallback list in src/forms/mail.ts.
   formRecipients: [],
-  // Dashboard features that need an approved design before they are switched on.
-  features: { blog: false, beforeAfter: false },
+  // Dashboard features. blog (v1.5.0): Blog Posts in the dashboard and /blog/ on the
+  // site. The build also switches it on in the dashboard while it is off there
+  // (scripts/content-fixes.ts). The blog's links stay hidden until a post is published.
+  // beforeAfter needs an approved design and the consent process first.
+  features: { blog: true, beforeAfter: false },
 };

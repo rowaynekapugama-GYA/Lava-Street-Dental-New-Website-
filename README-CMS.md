@@ -43,6 +43,7 @@ Set in Vercel > Settings > Environment Variables, for Production and Preview.
 | `FORM_FROM` | Optional sender, unchanged: `Lava Street Dental <hello@lavastreetdental.com.au>`. |
 | `FORM_TO` | Optional recipients, comma separated. Wins over Site Settings > Form recipients. Set aside while Email address is working is off (README.md, "The practice email address"). |
 | `FORM_CC` | Optional. Copied on every practice notification, comma separated. Without it, brett@generateyouraudience.com is copied; `none` copies nobody. |
+| `CRON_SECRET` | v1.5.0, Production. Any random string of 32 characters or more (for example `openssl rand -hex 32`). Vercel sends it to the daily opening-day check (`/api/cron/opening-day`, vercel.json) as `Authorization: Bearer ...`; without it the check refuses to run and the site only turns open on the next Publish website on or after 16 December 2026. |
 
 No real values are in the repo. `.env.example` lists them all.
 
@@ -79,8 +80,9 @@ Preview and production share the one database, so what is edited on the preview 
 - **Administrator (GYA):** everything, including Redirects, Users, the GYA tab in Site Settings
   (opening mode, form recipients, tracking, website address), site-wide SEO defaults, footer headings and
   links, the locked compliance wording, and the team cards.
-- **Editor (Dr Meg and front desk):** Dashboard, Pages, Media Library, Team, Waitlist, SEO and Site
-  Settings (Practice details only). The rules are checked on the server, not just hidden: an editor's
+- **Editor (Dr Meg and front desk):** Dashboard, Pages, Blog Posts (write, edit, publish, unpublish,
+  delete), Media Library, Team, Signups, SEO, Site Settings (Practice details only) and Publish website.
+  Not Users, Redirects or the GYA tab in Site Settings (`npm run qa:access` checks this). The rules are checked on the server, not just hidden: an editor's
   change to locked wording is ignored, and the page markup can only be written by GYA.
 
 ## What the practice can change
@@ -89,8 +91,8 @@ Preview and production share the one database, so what is edited on the preview 
   only: font, size and colour stay with the design. Italic can be toggled only inside headings that
   already use an italic accent word.
 - **Buttons and links:** where they go, from a list of this page's sections, the home page's sections
-  (by name, such as "Waitlist form" and "Our care") and every page, or another website (opens in a new
-  tab). Buttons that follow opening mode, and phone and email links, explain where they are set.
+  (by name, such as "Our care"), "Book online" (the booking portal, v1.5.0) and every page, or another
+  website (opens in a new tab). Buttons that follow opening mode, and phone and email links, explain where they are set.
 - **Photos:** any photo, including the hero background, from the Media Library or a new upload
   (resized to 2400px WebP). A focal point picker keeps the subject in view when the slot crops it.
 - **Sections:** reorder by dragging, hide or show (the page header stays at the top), and repeating
@@ -103,8 +105,9 @@ Preview and production share the one database, so what is edited on the preview 
 - **Footer:** the tagline and copyright line, shared by every page.
 - **Practice details:** in Site Settings, flowing everywhere (header phone, call buttons, timeline
   step 3, footer, contact page, Dentist structured data).
-- **Waitlist:** every sign-up and enquiry, with status (To do, Contacted, Booked), notes, CSV export
-  and Remove this person.
+- **Signups** (called Waitlist until v1.5.0): every contact enquiry, and the waitlist sign-ups from before it
+  closed, with status (To do, Contacted, Booked), notes, CSV export and Remove this person.
+- **Blog Posts** (v1.5.0): docs/HOW-TO-UPDATE.md, "Writing a blog post".
 - **SEO:** title, description, share image and Hide from Google per page, with counters and a
   Google-style preview.
 

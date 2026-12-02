@@ -2,7 +2,7 @@ import { payloadClient, requireUser } from '@/dashboard/lib/server'
 import { Waitlist, type Signup } from '@/dashboard/editors/Waitlist'
 
 export const dynamic = 'force-dynamic'
-export const metadata = { title: 'Waitlist' }
+export const metadata = { title: 'Signups' }
 
 export default async function WaitlistPage() {
   await requireUser()
@@ -16,7 +16,7 @@ export default async function WaitlistPage() {
   return (
     <>
       <div className="pd-head">
-        <div className="grow"><h1>Waitlist</h1><p className="pd-sub">Everyone who joined the founding patients waitlist, and messages from the contact page. Each one is also emailed to the practice.</p></div>
+        <div className="grow"><h1>Signups</h1><p className="pd-sub">Messages from the contact page, and everyone who joined the founding patients waitlist before it closed on 2 December 2026 (kept for follow-up). Each one was also emailed to the practice.</p></div>
         <a className="btn" href="/api/dashboard/signups">{Icon_download()} Export to CSV</a>
       </div>
       <Waitlist initial={rows} />

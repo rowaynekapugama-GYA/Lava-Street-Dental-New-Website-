@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    posts: Post;
     signups: Signup;
     media: Media;
     redirects: Redirect;
@@ -80,6 +81,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
     signups: SignupsSelect<false> | SignupsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
@@ -198,6 +200,50 @@ export interface Media {
   };
 }
 /**
+ * Written in the dashboard (Blog Posts). Only Published posts go on the website, after Publish website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * Filled in from the title. Lower case words joined by hyphens: /blog/<this>/
+   */
+  slug: string;
+  status: 'draft' | 'published';
+  publishedAt?: string | null;
+  /**
+   * Lava Street Dental, or a member of the team as the Meet the Team pages name them.
+   */
+  author?: string | null;
+  featuredImage?: (number | null) | Media;
+  featuredAlt?: string | null;
+  /**
+   * One or two sentences for the blog page.
+   */
+  summary?: string | null;
+  body?: string | null;
+  /**
+   * Up to two service pages, by their page key (for example services--dental-implants).
+   */
+  relatedServices?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * Founding patients waitlist sign-ups and contact page enquiries.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -306,6 +352,10 @@ export interface PayloadLockedDocument {
         value: number | Page;
       } | null)
     | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
         relationTo: 'signups';
         value: number | Signup;
       } | null)
@@ -378,6 +428,27 @@ export interface PagesSelect<T extends boolean = true> {
   noindex?: T;
   canonical?: T;
   model?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  status?: T;
+  publishedAt?: T;
+  author?: T;
+  featuredImage?: T;
+  featuredAlt?: T;
+  summary?: T;
+  body?: T;
+  relatedServices?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  ogImage?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -552,6 +623,8 @@ export interface SiteSetting {
   healthFunds?: string | null;
   siteUrl?: string | null;
   preOpening?: boolean | null;
+  openingDay?: string | null;
+  openingMode?: ('auto' | 'soon' | 'open') | null;
   onlineBooking?: boolean | null;
   emailActive?: boolean | null;
   paymentAccepted?:
@@ -605,6 +678,9 @@ export interface SiteStatus {
   lastPublishedAt?: string | null;
   lastPublishBy?: string | null;
   imported?: boolean | null;
+  appliedFixes?: string | null;
+  openingCheckAt?: string | null;
+  openingCheckNote?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -646,6 +722,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   healthFunds?: T;
   siteUrl?: T;
   preOpening?: T;
+  openingDay?: T;
+  openingMode?: T;
   onlineBooking?: T;
   emailActive?: T;
   paymentAccepted?:
@@ -700,6 +778,9 @@ export interface SiteStatusSelect<T extends boolean = true> {
   lastPublishedAt?: T;
   lastPublishBy?: T;
   imported?: T;
+  appliedFixes?: T;
+  openingCheckAt?: T;
+  openingCheckNote?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

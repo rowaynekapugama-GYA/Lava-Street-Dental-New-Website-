@@ -3,6 +3,7 @@ import * as migration_20261106_073918_blob_storage_fields from './20261106_07391
 import * as migration_20261111_023444_gtm_container_id from './20261111_023444_gtm_container_id';
 import * as migration_20261124_011407_booking_and_email_switches from './20261124_011407_booking_and_email_switches';
 import * as migration_20261201_111345_search_console_verification from './20261201_111345_search_console_verification';
+import * as migration_20261202_031529_opening_day_and_blog from './20261202_031529_opening_day_and_blog';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261201_111345_search_console_verification.up,
     down: migration_20261201_111345_search_console_verification.down,
-    name: '20261201_111345_search_console_verification'
+    name: '20261201_111345_search_console_verification',
+  },
+  {
+    up: migration_20261202_031529_opening_day_and_blog.up,
+    down: migration_20261202_031529_opening_day_and_blog.down,
+    name: '20261202_031529_opening_day_and_blog'
   },
 ];

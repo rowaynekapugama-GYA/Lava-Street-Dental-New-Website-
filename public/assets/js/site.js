@@ -188,7 +188,8 @@
 
   // generate_lead: only when the form function confirms the practice email went out through SMTP2GO
   // (response { ok: true, sent: true }). A failed send, a validation error or the spam trap pushes nothing.
-  var LEAD_FORMS = { '/api/waitlist/': 'waitlist', '/api/enquiry/': 'contact_enquiry' };
+  // v1.5.0: the contact form only. The home page sign-up form is gone, and its form_name with it.
+  var LEAD_FORMS = { '/api/enquiry/': 'contact_enquiry' };
   if (window.fetch) {
     var nativeFetch = window.fetch;
     window.fetch = function (input, init) {

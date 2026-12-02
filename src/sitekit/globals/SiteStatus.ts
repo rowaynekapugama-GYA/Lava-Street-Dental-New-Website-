@@ -12,5 +12,10 @@ export const SiteStatus: GlobalConfig = {
     { name: 'lastPublishedAt', type: 'date' },
     { name: 'lastPublishBy', type: 'text' },
     { name: 'imported', type: 'checkbox', defaultValue: false },
+    // v1.5.0: one-off build fixes that must run once only (scripts/content-fixes.ts), comma separated
+    { name: 'appliedFixes', type: 'text' },
+    // v1.5.0: the last daily opening-day check (src/app/api/cron/opening-day)
+    { name: 'openingCheckAt', type: 'date' },
+    { name: 'openingCheckNote', type: 'text' },
   ],
 }

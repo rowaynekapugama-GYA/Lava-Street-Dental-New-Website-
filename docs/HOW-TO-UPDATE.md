@@ -38,12 +38,13 @@ saving?".
 
 ## Change where a button goes
 
-Click the button on the page. In the panel, "Link goes to" lists the sections on the page by name
-(such as "Waitlist form" or "Our care") and every page. Choose one, or choose "Another website or
-address" and paste it (other websites open in a new tab). Then Save changes.
+Click the button on the page. In the panel, "Link goes to" lists **Book online** (the online booking
+page, opened in a new tab), the sections on the page by name (such as "Our care") and every page. Choose
+one, or choose "Another website or address" and paste it (other websites open in a new tab). Then Save
+changes.
 
-The "Join the waitlist" buttons follow the website's opening mode and the phone links come from your
-practice details, so the dashboard explains where those are set instead.
+The Book now buttons in the header and menu always open the online booking page, and the phone links come
+from your practice details, so the dashboard explains where those are set instead.
 
 ## Swap a photo
 
@@ -90,17 +91,19 @@ timeline, the footer, the contact page and the details Google reads. A detail le
 the website, and the box says "Still showing as a placeholder on the website".
 
 - Opening hours: one line each, exactly as they should read.
-- Opening date: as it should read, for example "December 2026".
+- Opening date: as it should read, for example "16 December 2026".
 - Instagram and Facebook: add the links once the accounts exist.
 
 The Dashboard's **Before opening day** list shows everything still to fill in, with a **Fill in**
-button for each. Items drop off the list as they are done. When the practice opens, GYA switches the
-website from the waitlist to booking for you.
+button for each. Items drop off the list as they are done. The website switches to its open-practice
+wording by itself on 16 December 2026; Site Settings says which wording is showing now.
 
-## Manage and export the waitlist
+## Signups: contact enquiries and the old waitlist
 
-**Waitlist** lists everyone who joined the founding patients waitlist, newest first. The number beside
-Waitlist in the menu is how many are still "To do". Each sign-up is also emailed to the practice.
+**Signups** (called Waitlist until December 2026) lists messages from the contact page and everyone who
+joined the founding patients waitlist before it closed, newest first. The number beside Signups in the
+menu is how many are still "To do". Each one was also emailed to the practice. There is no waitlist form on
+the website any more: every Book button opens the online booking page.
 
 - Set each person's status: **To do**, **Contacted** or **Booked**.
 - Press **Notes** to add a note for the team (no health information) or to see an enquiry's message.
@@ -108,6 +111,39 @@ Waitlist in the menu is how many are still "To do". Each sign-up is also emailed
 - **Export to CSV** downloads everything for Excel.
 - If someone asks to be taken off the list, press Notes, then **Remove this person**.
 - "Email not sent" means the email to the practice did not go, but the details are safe here.
+
+## Writing a blog post
+
+Go to **Blog Posts** and press **Write a new post**. Our content team usually supplies the posts; this is
+how to add or change one.
+
+1. **Title.** The web address fills in from it (for example lavastreetdental.com.au/blog/caring-for-your-teeth/).
+   You can change the address before the post is published. After that, ask GYA before changing it.
+2. **Summary.** One or two sentences. It shows on the Blog page under the title.
+3. **The post.** Use the toolbar: **Heading** for each main part, **Subheading** inside a part, **B** and
+   **I** for bold and italic, **Link** (a page on this website starts with /, for example /contact/), the
+   two list buttons, and **Photo** to add a photo from the Media Library. Every photo needs a description
+   for people who cannot see it; the dashboard asks for one.
+4. **Featured image** (right-hand side). Choose or upload the photo for the top of the post and the Blog
+   page, and describe it in **Featured image description** (required).
+5. **Date and author.** The date is filled in when you first publish. The author is Lava Street Dental, or
+   one of the team as the Meet the Team pages name them. Use a person's name only with their approval.
+6. **Related services.** Tick up to two. They are linked at the end of the post, beside "All blog posts".
+7. **SEO.** A title and description for Google, and a share image, if you want something other than the
+   post's own.
+8. **Save draft** keeps it private. **Publish this post** marks it ready for the website.
+9. Press **Publish website**. The post is live a couple of minutes later. The Blog link appears in the
+   menu and footer with the first published post.
+
+**Before you publish, read the yellow box.** The dashboard points out words the advertising rules for
+dental practices do not allow (pain-free, painless, guaranteed, best, expert, leading, testimonials or
+reviews, before and after photos), and reminds you to add a risks line to a post about surgical or invasive
+treatment, for example: "Any surgical or invasive procedure carries risks. Before proceeding, you should
+seek a second opinion from an appropriately qualified health practitioner." These are reminders, not blocks:
+please fix them or ask GYA. Offers must state the exact price, what is included and the dates.
+
+To take a post off the website, open it and press **Unpublish (make it a draft)**, or **Delete post**, then
+press Publish website.
 
 ## Change how a page shows in Google (SEO)
 

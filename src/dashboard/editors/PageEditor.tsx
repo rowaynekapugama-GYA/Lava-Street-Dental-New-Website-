@@ -391,7 +391,7 @@ export function PageEditor(props: PageEditorProps) {
       return { kind: 'note', title: 'Button', body: <p>This button follows the website&apos;s opening mode: it says &quot;Join the waitlist&quot; until the practice opens, then switches to booking by itself. Its words can be clicked and changed here; where it goes is set by GYA.</p> }
     }
     if (target.closest('form')) {
-      return { kind: 'note', title: 'Waitlist form', body: <p>Sign-ups from this form arrive under <a href="/admin/waitlist">Waitlist</a> and by email. The button words and the line under the button can be clicked and changed here.</p> }
+      return { kind: 'note', title: 'Waitlist form', body: <p>Sign-ups from this form arrive under <a href="/admin/waitlist">Signups</a> and by email. The button words and the line under the button can be clicked and changed here.</p> }
     }
     if (target.closest('iframe, .map-embed')) {
       return { kind: 'note', title: 'Map', body: <p>The map shows the street address in <a href="/admin/settings">Site Settings</a>.</p> }

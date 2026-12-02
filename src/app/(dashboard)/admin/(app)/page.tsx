@@ -84,7 +84,7 @@ export default async function Home() {
       ) : null}
 
       <div className="stat-row" style={{ marginBottom: 18 }}>
-        <div className="stat"><b>{signups}</b><span>Waitlist sign-ups</span></div>
+        <div className="stat"><b>{signups}</b><span>Waitlist sign-ups (closed)</span></div>
         <div className="stat"><b>{toDo}</b><span>To follow up</span></div>
         <div className="stat"><b>{photos}</b><span>Photos in library</span></div>
         <div className="stat"><b>{checklist.length}</b><span>Details still to fill in</span></div>

@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-02: online booking instead of the waitlist, opening day, blog (v1.5.0)
+
+From our team on 2 Dec 2026. The practice opens on Wednesday 16 December 2026. Design, components, palette and
+fonts unchanged.
+- **No waitlist.** The home page "Founding patients waitlist" form and its script, the "Why join the waitlist?"
+  section and the two waitlist steps of the opening timeline are gone; "Join the waitlist" wording is gone from
+  the home and contact pages (list in the v1.5.0 report). Where the form was, the hero has a "Book now" button;
+  the timeline and the contact page's "Booking an appointment" have one each too. `/api/waitlist/` still
+  answers (unused); old sign-ups stay in the dashboard, renamed **Signups**. The build log prints the count.
+- **Every booking button opens the portal** in a new tab. Header and mobile menu: "Book now". In the page:
+  each button's own Book wording. Any `#book` (new) or `#waitlist` link goes there too. Online booking
+  off: the same buttons go to the contact page. Switched on once in the dashboard by a content fix.
+  The emergency page still has no booking button. The `waitlist` lead event is removed from `site.js`.
+- **"December 2026" now "16 December 2026"** in the opening date words (hero line and timeline) and 12 sentences ("From opening in
+  December 2026" reads "From opening on 16 December 2026"), future tense kept.
+- **Opening day.** New Site Settings > GYA > Opening mode (Automatic by the opening day, or Opening soon /
+  Open set by hand) and Opening day (`openingDay` 2026-12-16), resolved at build time in Melbourne time
+  (`src/lib/opening.ts`). Daily Vercel Cron `/api/cron/opening-day` (needs `CRON_SECRET`) asks for a new build
+  only when the mode changes. Manual fallback: Publish website on the morning of the 16th.
+- **Blog.** Blog Posts in the dashboard for Editors and GYA (TipTap editor, AHPRA warnings, risks reminder);
+  `/blog/` (9 a page) and `/blog/<web address>/` with breadcrumbs, BlogPosting and BreadcrumbList data,
+  canonical and sitemap lastmod. With no posts: an empty-state line, noindex, out of the sitemap, no links.
+  Blog joins the menu, mobile menu and footer with the first published post.
+- All page edits are made by one list (`src/sitekit/fixes/v150.ts`), applied to `content/` here and to the
+  dashboard's copy by the build, only where the old wording still stands; anything changed in the dashboard
+  is left alone and named in the build log. The reference templates in `tools/v122` carry the same edits.
+- `site.webmanifest` was being sent to `/site.webmanifest/` (404) by the address rules; it is served again.
+- Migration `20261202_031529_opening_day_and_blog` (`IF NOT EXISTS`). New checks `qa:blog` and `qa:access`;
+  `qa:parity` compares both opening modes, `qa:switches` covers the opening day. New dependencies: TipTap
+  3.32.2 and sanitize-html 2.18.1 (as the GYA standard dashboard).
+
 ## 2026-12-01: Google Search Console verification tag (v1.4.1)
 
 - The Search Console HTML tag (`google-site-verification`) is in `<head>` on every page of the live domain,

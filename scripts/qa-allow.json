@@ -88,5 +88,95 @@
   "rule": "pain-free",
   "contains": "\"pain-free\" sentence",
   "note": "Docs naming the locked FAQ wording."
+ },
+ {
+  "rule": "pain-free",
+  "contains": "&ldquo;pain-free&rdquo;",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "painless",
+  "contains": "&ldquo;painless&rdquo;",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "painless",
+  "contains": "No promise that treatment is painless",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "guarantee",
+  "contains": "&ldquo;guaranteed&rdquo;",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "guarantee",
+  "contains": "bguarantee(s|d)?",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "best",
+  "contains": "&ldquo;best&rdquo;",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "best",
+  "contains": "No \"best\"",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "expert",
+  "contains": "bexperts?",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "expert",
+  "contains": "&ldquo;expert&rdquo;",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "leading",
+  "contains": "bleading",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "leading",
+  "contains": "&ldquo;leading&rdquo;",
+  "note": "v1.5.0 blog post editor: the advertising rules reminder and the warning list name these words so the practice can avoid them."
+ },
+ {
+  "rule": "pain-free",
+  "contains": "on AHPRA wording: pain-free",
+  "note": "v1.5.0 docs: the list of words the blog editor warns about, named so the practice and GYA know them."
+ },
+ {
+  "rule": "painless",
+  "contains": "pain-free, painless, guaranteed",
+  "note": "v1.5.0 docs: the list of words the blog editor warns about, named so the practice and GYA know them."
+ },
+ {
+  "rule": "guarantee",
+  "contains": "painless, guaranteed, best",
+  "note": "v1.5.0 docs: the list of words the blog editor warns about, named so the practice and GYA know them."
+ },
+ {
+  "rule": "best",
+  "contains": "guaranteed, best, expert",
+  "note": "v1.5.0 docs: the list of words the blog editor warns about, named so the practice and GYA know them."
+ },
+ {
+  "rule": "expert",
+  "contains": "best, expert, leading",
+  "note": "v1.5.0 docs: the list of words the blog editor warns about, named so the practice and GYA know them."
+ },
+ {
+  "rule": "leading",
+  "contains": "expert, leading, testimonials",
+  "note": "v1.5.0 docs: the list of words the blog editor warns about, named so the practice and GYA know them."
+ },
+ {
+  "rule": "pain-free",
+  "contains": "do not allow (pain-free",
+  "note": "v1.5.0 docs: the list of words the blog editor warns about, named so the practice and GYA know them."
  }
 ]

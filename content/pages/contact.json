@@ -55,7 +55,7 @@
      "id": "f6",
      "label": "Words",
      "type": "text",
-     "value": "whether you are joining the waitlist, chasing a quote"
+     "value": "whether you are booking a first appointment, chasing a quote"
     },
     {
      "id": "f7",
@@ -102,7 +102,7 @@
     "class": "band"
    },
    "before": "\n",
-   "template": "<div class=\"wrap flow\"><h3 class=\"d3 sec-h3\">{{f1}}</h3><ul class=\"kv kv-lines\">{{#phone}}<li>{{f2}}</li>{{/phone}}<li>{{f3}}</li><li>{{f4}}</li></ul>{{#hours}}<h3 class=\"d3 sec-h3\">{{f5}}</h3><p>{{{hoursHtml}}}</p>{{/hours}}<h3 class=\"d3 sec-h3\">{{f6}}</h3><p>{{f7}}</p><p>{{#preOpening}}{{f8}}{{/preOpening}}{{^preOpening}}{{f9}}{{/preOpening}} {{f10}}</p>{{^streetAddress}}<div class=\"map-embed map-pending\" role=\"note\">\n  <div>\n    <p class=\"eyebrow\">{{f11}}</p>\n    <p>{{f12}}</p>\n  </div>\n</div>{{/streetAddress}}{{#streetAddress}}<div class=\"map-embed\"><iframe title=\"Map showing Lava Street Dental at {{addressLine}}\" src=\"https://www.google.com/maps?q={{mapQuery}}&amp;output=embed\" width=\"600\" height=\"340\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe></div>{{/streetAddress}}<h3 class=\"d3 sec-h3\">{{#preOpening}}{{f13}}{{/preOpening}}{{^preOpening}}{{f14}}{{/preOpening}}</h3><p>{{#preOpening}}{{f15}} {{#phone}}{{f16}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a> {{f17}} {{/phone}}{{f18}}{{/preOpening}}{{^preOpening}}{{#phone}}{{f19}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a> {{f20}}{{/phone}}{{^phone}}{{f21}}{{/phone}} {{f22}}{{/preOpening}}</p><p>{{#preOpening}}{{f23}}{{#phone}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a>{{/phone}} {{f24}}{{/preOpening}}{{^preOpening}}{{f25}}{{#phone}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a>{{/phone}} {{f26}}{{/preOpening}}</p><h3 class=\"d3 sec-h3\">{{f27}}</h3><p>{{f28}}</p><h3 class=\"d3 sec-h3\">{{f29}}</h3><form class=\"hero-form enquiry\" id=\"enquiryForm\" action=\"/api/enquiry/\" method=\"post\" novalidate data-fallback=\" You can also email us at {{email}}{{#phone}} or call {{phone}}{{/phone}}.\">\n  <div class=\"row2\">\n    <div class=\"field\">\n      <label class=\"visually-hidden\" for=\"eqFirst\">First name</label>\n      <input id=\"eqFirst\" aria-describedby=\"eqFirstMsg\" name=\"firstName\" type=\"text\" autocomplete=\"given-name\" placeholder=\"First name\">\n      <p class=\"msg\" id=\"eqFirstMsg\"></p>\n    </div>\n    <div class=\"field\">\n      <label class=\"visually-hidden\" for=\"eqLast\">Last name</label>\n      <input id=\"eqLast\" aria-describedby=\"eqLastMsg\" name=\"lastName\" type=\"text\" autocomplete=\"family-name\" placeholder=\"Last name\">\n      <p class=\"msg\" id=\"eqLastMsg\"></p>\n    </div>\n  </div>\n  <div class=\"field\">\n    <label class=\"visually-hidden\" for=\"eqEmail\">Email address</label>\n    <input id=\"eqEmail\" aria-describedby=\"eqEmailMsg\" name=\"email\" type=\"email\" inputmode=\"email\" autocomplete=\"email\" placeholder=\"Email address\">\n    <p class=\"msg\" id=\"eqEmailMsg\"></p>\n  </div>\n  <div class=\"field\">\n    <label class=\"visually-hidden\" for=\"eqPhone\">Mobile number</label>\n    <input id=\"eqPhone\" aria-describedby=\"eqPhoneMsg\" name=\"phone\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"Mobile number\">\n    <p class=\"msg\" id=\"eqPhoneMsg\"></p>\n  </div>\n  <div class=\"field\">\n    <label class=\"visually-hidden\" for=\"eqMsg\">How can we help?</label>\n    <textarea id=\"eqMsg\" aria-describedby=\"eqMsgMsg\" name=\"message\" placeholder=\"How can we help?\"></textarea>\n    <p class=\"msg\" id=\"eqMsgMsg\"></p>\n  </div>\n  <div class=\"field consent\">\n    <label class=\"check\" for=\"eqConsent\">\n      <input id=\"eqConsent\" name=\"consent\" type=\"checkbox\" required aria-describedby=\"eqConsentMsg\">\n      <span>{{f30}}</span>\n    </label>\n    <p class=\"msg\" id=\"eqConsentMsg\"></p>\n  </div>\n  <!-- Spam trap: hidden from people, filled in by bots. -->\n  <div class=\"hp\" aria-hidden=\"true\">\n    <label for=\"eqCompany\">Company</label>\n    <input id=\"eqCompany\" name=\"company\" type=\"text\" tabindex=\"-1\" autocomplete=\"off\">\n  </div>\n  <input type=\"hidden\" name=\"startedAt\" id=\"eqStartedAt\" value=\"\">\n  <button class=\"btn-submit\" type=\"submit\">{{f31}}</button>\n  <p class=\"form-status\" id=\"enquiryStatus\" role=\"alert\" aria-live=\"assertive\"></p>\n  <p class=\"wl-note\" id=\"enquiryNote\" role=\"status\" aria-live=\"polite\"></p>\n</form><p>{{f32}}</p><h3 class=\"d3 sec-h3\">{{f33}}</h3><p>{{f34}}</p><p>{{f35}}</p><h3 class=\"d3 sec-h3\">{{f36}}</h3><p>{{f37}}</p></div>",
+   "template": "<div class=\"wrap flow\"><h3 class=\"d3 sec-h3\">{{f1}}</h3><ul class=\"kv kv-lines\">{{#phone}}<li>{{f2}}</li>{{/phone}}<li>{{f3}}</li><li>{{f4}}</li></ul>{{#hours}}<h3 class=\"d3 sec-h3\">{{f5}}</h3><p>{{{hoursHtml}}}</p>{{/hours}}<h3 class=\"d3 sec-h3\">{{f6}}</h3><p>{{f7}}</p><p>{{#preOpening}}{{f8}}{{/preOpening}}{{^preOpening}}{{f9}}{{/preOpening}} {{f10}}</p>{{^streetAddress}}<div class=\"map-embed map-pending\" role=\"note\">\n  <div>\n    <p class=\"eyebrow\">{{f11}}</p>\n    <p>{{f12}}</p>\n  </div>\n</div>{{/streetAddress}}{{#streetAddress}}<div class=\"map-embed\"><iframe title=\"Map showing Lava Street Dental at {{addressLine}}\" src=\"https://www.google.com/maps?q={{mapQuery}}&amp;output=embed\" width=\"600\" height=\"340\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\"></iframe></div>{{/streetAddress}}<h3 class=\"d3 sec-h3\">{{#preOpening}}{{f13}}{{/preOpening}}{{^preOpening}}{{f14}}{{/preOpening}}</h3><p>{{#preOpening}}{{f15}} {{#phone}}{{f16}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a> {{f17}} {{/phone}}{{f18}}{{/preOpening}}{{^preOpening}}{{#phone}}{{f19}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a> {{f20}}{{/phone}}{{^phone}}{{f21}}{{/phone}} {{f22}}{{/preOpening}}</p><p><a class=\"btn btn-primary\" href=\"#book\">{{f38}}</a></p><p>{{#preOpening}}{{f23}}{{#phone}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a>{{/phone}} {{f24}}{{/preOpening}}{{^preOpening}}{{f25}}{{#phone}} <a class=\"textlink\" href=\"{{phoneHref}}\">{{phone}}</a>{{/phone}} {{f26}}{{/preOpening}}</p><h3 class=\"d3 sec-h3\">{{f27}}</h3><p>{{f28}}</p><h3 class=\"d3 sec-h3\">{{f29}}</h3><form class=\"hero-form enquiry\" id=\"enquiryForm\" action=\"/api/enquiry/\" method=\"post\" novalidate data-fallback=\" You can also email us at {{email}}{{#phone}} or call {{phone}}{{/phone}}.\">\n  <div class=\"row2\">\n    <div class=\"field\">\n      <label class=\"visually-hidden\" for=\"eqFirst\">First name</label>\n      <input id=\"eqFirst\" aria-describedby=\"eqFirstMsg\" name=\"firstName\" type=\"text\" autocomplete=\"given-name\" placeholder=\"First name\">\n      <p class=\"msg\" id=\"eqFirstMsg\"></p>\n    </div>\n    <div class=\"field\">\n      <label class=\"visually-hidden\" for=\"eqLast\">Last name</label>\n      <input id=\"eqLast\" aria-describedby=\"eqLastMsg\" name=\"lastName\" type=\"text\" autocomplete=\"family-name\" placeholder=\"Last name\">\n      <p class=\"msg\" id=\"eqLastMsg\"></p>\n    </div>\n  </div>\n  <div class=\"field\">\n    <label class=\"visually-hidden\" for=\"eqEmail\">Email address</label>\n    <input id=\"eqEmail\" aria-describedby=\"eqEmailMsg\" name=\"email\" type=\"email\" inputmode=\"email\" autocomplete=\"email\" placeholder=\"Email address\">\n    <p class=\"msg\" id=\"eqEmailMsg\"></p>\n  </div>\n  <div class=\"field\">\n    <label class=\"visually-hidden\" for=\"eqPhone\">Mobile number</label>\n    <input id=\"eqPhone\" aria-describedby=\"eqPhoneMsg\" name=\"phone\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"Mobile number\">\n    <p class=\"msg\" id=\"eqPhoneMsg\"></p>\n  </div>\n  <div class=\"field\">\n    <label class=\"visually-hidden\" for=\"eqMsg\">How can we help?</label>\n    <textarea id=\"eqMsg\" aria-describedby=\"eqMsgMsg\" name=\"message\" placeholder=\"How can we help?\"></textarea>\n    <p class=\"msg\" id=\"eqMsgMsg\"></p>\n  </div>\n  <div class=\"field consent\">\n    <label class=\"check\" for=\"eqConsent\">\n      <input id=\"eqConsent\" name=\"consent\" type=\"checkbox\" required aria-describedby=\"eqConsentMsg\">\n      <span>{{f30}}</span>\n    </label>\n    <p class=\"msg\" id=\"eqConsentMsg\"></p>\n  </div>\n  <!-- Spam trap: hidden from people, filled in by bots. -->\n  <div class=\"hp\" aria-hidden=\"true\">\n    <label for=\"eqCompany\">Company</label>\n    <input id=\"eqCompany\" name=\"company\" type=\"text\" tabindex=\"-1\" autocomplete=\"off\">\n  </div>\n  <input type=\"hidden\" name=\"startedAt\" id=\"eqStartedAt\" value=\"\">\n  <button class=\"btn-submit\" type=\"submit\">{{f31}}</button>\n  <p class=\"form-status\" id=\"enquiryStatus\" role=\"alert\" aria-live=\"assertive\"></p>\n  <p class=\"wl-note\" id=\"enquiryNote\" role=\"status\" aria-live=\"polite\"></p>\n</form><p>{{f32}}</p><h3 class=\"d3 sec-h3\">{{f33}}</h3><p>{{f34}}</p><p>{{f35}}</p><h3 class=\"d3 sec-h3\">{{f36}}</h3><p>{{f37}}</p></div>",
    "fields": [
     {
      "id": "f1",
@@ -180,7 +180,7 @@
      "id": "f13",
      "label": "Words",
      "type": "text",
-     "value": "Joining the waitlist"
+     "value": "Booking an appointment"
     },
     {
      "id": "f14",
@@ -192,7 +192,7 @@
      "id": "f15",
      "label": "Words",
      "type": "text",
-     "value": "We open in December 2026. To join the waitlist, or to ask anything before then,"
+     "value": "We open on 16 December 2026. To ask anything before then,"
     },
     {
      "id": "f16",
@@ -240,7 +240,7 @@
      "id": "f23",
      "label": "Words",
      "type": "text",
-     "value": "From opening in December 2026, we will hold two same-day emergency appointments each day. Call"
+     "value": "From opening on 16 December 2026, we will hold two same-day emergency appointments each day. Call"
     },
     {
      "id": "f24",
@@ -325,6 +325,12 @@
      "label": "Paragraph",
      "type": "richtext",
      "value": "If something has not gone the way it should have, we would rather hear it from you directly. Speak to Jaimee Griffiths or email <a class=\"textlink\" href=\"mailto:{{email}}\">{{email}}</a> and we will look into it."
+    },
+    {
+     "id": "f38",
+     "label": "Button words",
+     "type": "text",
+     "value": "Book now"
     }
    ]
   }

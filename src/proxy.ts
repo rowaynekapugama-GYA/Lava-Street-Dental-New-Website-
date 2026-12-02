@@ -73,7 +73,8 @@ async function route(req: NextRequest, live: boolean): Promise<NextResponse> {
     return NextResponse.next()
   }
   if (!live && (p === '/sitemap.xml' || p === '/robots.txt')) return NextResponse.rewrite(new URL(demo + p, url.origin))
-  if (/\.[a-z0-9]{1,6}$/i.test(p)) return NextResponse.next()   // files: sitemap.xml, robots.txt, icon.svg ...
+  // files: sitemap.xml, robots.txt, icon.svg, site.webmanifest (v1.5.0: up to 12 letters, so the manifest is not sent to /site.webmanifest/)
+  if (/\.[a-z0-9]{1,12}$/i.test(p)) return NextResponse.next()
 
   if (!p.endsWith('/')) return NextResponse.redirect(new URL(p + '/' + url.search, url.origin), 308)
   if (ROUTES.has(p)) return NextResponse.rewrite(new URL(demo + (p === '/' ? '/index.html' : p + 'index.html') + url.search, url.origin))

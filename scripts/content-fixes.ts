@@ -13,6 +13,8 @@ import { DEFAULTS, mergeSettings } from '../src/lib/site'
 import { bookingLink } from '../src/lib/staticSite'
 import { settingsFileFromGlobal } from '../src/sitekit/sync'
 import type { Part } from '../src/lib/parts'
+import { isIsoDay, longDay, openingState } from '../src/lib/opening'
+import { V150, applyV150, type PageModel } from '../src/sitekit/fixes/v150'
 
 type Tracking = { ga4?: string | null; metaPixel?: string | null; gtmId?: string | null; gscVerification?: string | null }
 
@@ -182,6 +184,89 @@ async function hideTeamPortraitBox(payload: P) {
   console.log('[content-fixes] Meet the Team: the placeholder "Support team portrait" box is hidden until the photos arrive')
 }
 
+// ---------------------------------------------------------------- v1.5.0 (2 Dec 2026): opening day, no waitlist, blog
+
+/** One-off fixes recorded in Site Status, so a switch GYA later turns off by hand stays off. */
+async function onceOnly(payload: P, id: string, run: () => Promise<string>, already: string) {
+  const st = (await payload.findGlobal({ slug: 'site-status', depth: 0, overrideAccess: true })) as { appliedFixes?: string | null }
+  const done = String(st?.appliedFixes || '').split(',').map((x) => x.trim()).filter(Boolean)
+  if (done.includes(id)) { console.log(already); return }
+  console.log(await run())
+  await payload.updateGlobal({ slug: 'site-status', data: { appliedFixes: [...done, id].join(',') } as never, ...quiet })
+}
+
+/**
+ * Online booking on (v1.5.0): every booking button opens the portal. Runs once: if GYA switches it off later,
+ * it stays off.
+ */
+async function applyOnlineBookingOn(payload: P) {
+  await onceOnly(payload, 'v150-online-booking', async () => {
+    const g = (await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as { onlineBooking?: boolean | null }
+    if (g?.onlineBooking === true) return '[content-fixes] Online booking buttons: already on in Site Settings'
+    await payload.updateGlobal({ slug: 'site-settings', data: { onlineBooking: true } as never, ...quiet })
+    return `[content-fixes] Online booking buttons switched on in Site Settings (was ${g?.onlineBooking === false ? 'off' : 'not yet saved'})`
+  }, '[content-fixes] Online booking buttons: the v1.5.0 switch-on has already run, Site Settings left as it is')
+}
+
+/** The blog (v1.5.0): Blog Posts in the dashboard menu. Runs once, like the booking switch. */
+async function applyBlogOn(payload: P) {
+  await onceOnly(payload, 'v150-blog', async () => {
+    const g = (await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as { features?: { blog?: boolean | null; beforeAfter?: boolean | null } }
+    if (g?.features?.blog === true) return '[content-fixes] Blog: already switched on in Site Settings'
+    await payload.updateGlobal({ slug: 'site-settings', data: { features: { blog: true, beforeAfter: !!g?.features?.beforeAfter } } as never, ...quiet })
+    return '[content-fixes] Blog switched on in Site Settings: Blog Posts is now in the dashboard menu'
+  }, '[content-fixes] Blog: the v1.5.0 switch-on has already run, Site Settings left as it is')
+}
+
+/**
+ * Opening day (v1.5.0). The words "16 December 2026" go in while Site Settings still has "December 2026" (or
+ * nothing); the opening day 2026-12-16 goes in while that field is blank. Then one line says which mode the
+ * site is built in today.
+ */
+async function applyOpeningDay(payload: P) {
+  const g = (await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as { openingDate?: string | null; openingDay?: string | null }
+  const words = String(DEFAULTS.openingDate || '').trim()
+  const day = String(DEFAULTS.openingDay || '').trim()
+  const data: Record<string, string> = {}
+  const curWords = String(g?.openingDate || '').trim()
+  if (words && (!curWords || curWords === 'December 2026')) data.openingDate = words
+  if (isIsoDay(day) && !String(g?.openingDay || '').trim()) data.openingDay = day
+  if (Object.keys(data).length) await payload.updateGlobal({ slug: 'site-settings', data: data as never, ...quiet })
+  const after = (await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as unknown as Record<string, unknown>
+  const s = mergeSettings(settingsFileFromGlobal(after as never))
+  const o = openingState(s)
+  const changes = [
+    data.openingDate ? `opening date words now "${data.openingDate}" (were "${curWords || 'blank'}")` : `opening date words "${s.openingDate}"`,
+    data.openingDay ? `opening day ${longDay(data.openingDay)} added` : `opening day ${o.day ? longDay(o.day) : 'not set'}`,
+  ]
+  console.log(`[content-fixes] Opening day: ${changes.join('; ')}. This build: ${o.preOpening ? 'opening soon' : 'open'} (${o.reason})`)
+}
+
+/** The waitlist comes off the pages, and "December 2026" becomes "16 December 2026" (src/sitekit/fixes/v150.ts). */
+async function applyWaitlistRemoval(payload: P) {
+  let changed = 0
+  for (const slug of Object.keys(V150)) {
+    const found = await payload.find({ collection: 'pages', where: { pageSlug: { equals: slug } }, limit: 1, depth: 0, overrideAccess: true })
+    const doc = found.docs[0] as unknown as { id: number | string; model?: string | null } | undefined
+    if (!doc?.model) { console.log(`[content-fixes] Waitlist removal: page ${slug} is not in the dashboard, nothing to do`); continue }
+    const model = JSON.parse(doc.model) as PageModel
+    const r = applyV150(slug, model)
+    if (r.done.length) {
+      await payload.update({ collection: 'pages', id: doc.id, data: { model: JSON.stringify(model) } as never, ...quiet })
+      changed++
+      console.log(`[content-fixes] Waitlist removal, ${slug}: ${r.done.join('; ')}`)
+    }
+    for (const sk of r.skipped) console.log(`[content-fixes] Waitlist removal, ${slug}: NOT CHANGED: ${sk}`)
+  }
+  if (!changed) console.log('[content-fixes] Waitlist removal: nothing left to change (any page listed as NOT CHANGED above keeps its dashboard wording)')
+}
+
+/** Old waitlist sign-ups stay in the dashboard (Signups). The build log shows how many, never who. */
+async function countWaitlistSignups(payload: P) {
+  const n = await payload.count({ collection: 'signups', where: { form: { equals: 'waitlist' } }, overrideAccess: true })
+  console.log(`[content-fixes] Waitlist sign-ups kept in the dashboard (Signups): ${n.totalDocs}`)
+}
+
 async function main() {
   const payload = await getPayload({ config })
   const status = (await payload.findGlobal({ slug: 'site-status', depth: 0, overrideAccess: true })) as { imported?: boolean }
@@ -191,9 +276,14 @@ async function main() {
   }
   await applyGtmContainer(payload)
   await applySearchConsoleTag(payload)
+  await applyOnlineBookingOn(payload)
   await applyBookingLink(payload)
   await applyStaffBios(payload)
   await hideTeamPortraitBox(payload)
+  await applyOpeningDay(payload)
+  await applyWaitlistRemoval(payload)
+  await applyBlogOn(payload)
+  await countWaitlistSignups(payload)
   process.exit(0)
 }
 

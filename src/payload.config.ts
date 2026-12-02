@@ -10,6 +10,7 @@ import { Media } from './sitekit/collections/Media'
 import { Pages } from './sitekit/collections/Pages'
 import { Signups } from './sitekit/collections/Signups'
 import { Redirects } from './sitekit/collections/Redirects'
+import { Posts } from './sitekit/collections/Posts'
 import { SiteSettings } from './sitekit/globals/SiteSettings'
 import { Seo } from './sitekit/globals/Seo'
 import { SiteStatus } from './sitekit/globals/SiteStatus'
@@ -50,7 +51,7 @@ export default buildConfig({
       },
     },
   },
-  collections: [Pages, Signups, Media, Redirects, Users],
+  collections: [Pages, Posts, Signups, Media, Redirects, Users],
   globals: [SiteSettings, Seo, SiteStatus],
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || process.env.POSTGRES_URL || '' },

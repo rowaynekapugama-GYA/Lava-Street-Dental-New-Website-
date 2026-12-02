@@ -189,6 +189,8 @@ export type RenderOptions = {
   head?: string
   /** collects problems the build should stop on */
   errors?: string[]
+  /** the checks only (LSD_QA_TODAY): render as on this day (YYYY-MM-DD) for the opening-day switch */
+  today?: string
 }
 
 /** The page before the practice details are filled in: what the v1.2.2 template held. */
@@ -225,7 +227,7 @@ export function pageTemplate(page: Page, o: Pick<RenderOptions, 'chrome' | 'edit
 /** A whole HTML document for the page: the public file, or the editor's preview with o.editable. */
 export function renderPageHtml(page: Page, o: RenderOptions): string {
   const { html } = pageTemplate(page, o)
-  let out = finishPage(html, page, o.settings, o.errors)
+  let out = finishPage(html, page, o.settings, o.errors, o.today)
   if (o.editable) {
     // no Google Tag Manager, GA4 or Pixel in the dashboard: editing a page is not a visit
     out = stripTracking(out)

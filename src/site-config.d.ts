@@ -8,6 +8,8 @@ declare module '*/site.config.mjs' {
     hours: string[]
     hoursSchema: string[]
     openingDate: string
+    openingDay: string
+    openingMode: 'auto' | 'soon' | 'open' | string
     preOpening: boolean
     paymentAccepted: string[]
     socials: { facebook: string; instagram: string; google: string }

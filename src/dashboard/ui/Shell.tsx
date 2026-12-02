@@ -27,7 +27,7 @@ export function Shell({ user, children, toDo = 0, features }: {
     { href: '/admin/media', label: 'Media Library', icon: 'media' },
     { href: '/admin/team', label: 'Team', icon: 'team' },
     features.beforeAfter ? { href: '/admin/before-after', label: 'Before & After', icon: 'beforeAfter' } : null,
-    { href: '/admin/waitlist', label: 'Waitlist', icon: 'enquiries', count: toDo },
+    { href: '/admin/waitlist', label: 'Signups', icon: 'enquiries', count: toDo },
     'sep',
     { href: '/admin/seo', label: 'SEO', icon: 'seo' },
     { href: '/admin/settings', label: 'Site Settings', icon: 'settings' },

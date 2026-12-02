@@ -19,14 +19,14 @@
   {
    "key": "hero",
    "kind": "hero",
-   "label": "Hero and waitlist form",
+   "label": "Hero",
    "tag": "section",
    "attrs": {
     "class": "hero",
     "id": "hero"
    },
    "before": "\n\n  <!-- ======================= HERO ======================= -->\n  ",
-   "template": "\n    <!-- Client photography of the practice (Oct 2026). Background image, so the container is aria-hidden. -->\n    <div class=\"hero-bg\" aria-hidden=\"true\">\n      <img src=\"{{f1}}\" alt=\"{{f2}}\" width=\"2111\" height=\"745\" class=\"pano\" style=\"--pos: 48% 50%; --pos-m: 34% 50%\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">\n    </div>\n\n    <div class=\"wrap hero-grid\">\n      <div class=\"hero-copy\">\n        <p class=\"rule-eyebrow anim a1\">{{#openingDate}}{{f3}}{{/openingDate}}{{^openingDate}}{{f4}}{{/openingDate}} {{f5}}</p>\n        <h1 class=\"anim a2\">{{f6}}</h1>\n        <!-- Mobile only: a real photo of the practice under the headline. Uses the same file as the\n             hero background, so phones download it once. Above the fold, so it is not lazy-loaded. -->\n        <figure class=\"hero-photo m-only anim a3\"><img src=\"{{f1}}\" alt=\"{{f2}}\" width=\"2111\" height=\"745\" class=\"pano\" style=\"--pos: 62% 50%\" loading=\"eager\" decoding=\"async\"></figure>\n        <p class=\"lead anim a3 m-hide\">{{f7}}</p>\n\n        <ul class=\"trust anim a4\">\n          {{[L1]}}<li>\n            <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <path d=\"M8 13.4C6.1 12 2.6 9.7 2.6 6.9A2.9 2.9 0 0 1 8 5.4a2.9 2.9 0 0 1 5.4 1.5c0 2.8-3.5 5.1-5.4 6.5Z\"/>\n            </svg>\n            <span>{{f8}}</span>\n          </li>{{[/L1]}}\n          {{[L1]}}<li>\n            <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <path d=\"M7 2.2 8.1 5 11 6.1 8.1 7.2 7 10 5.9 7.2 3 6.1 5.9 5Z\"/>\n              <path d=\"M11.9 9.6l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5Z\"/>\n            </svg>\n            <span>{{f9}}</span>\n          </li>{{[/L1]}}\n          {{[L1]}}<li>\n            <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <circle cx=\"8\" cy=\"8\" r=\"5.9\"/>\n              <path d=\"M5.5 8.2 7.2 9.9l3.4-3.6\"/>\n            </svg>\n            <span>{{f10}}</span>\n          </li>{{[/L1]}}\n        </ul>\n      </div>\n\n      <div class=\"capture anim a5\" id=\"waitlist\">\n        <div id=\"captureInner\">\n          <p class=\"badge\">{{f11}}</p>\n          <h2 class=\"capture-h\">{{f12}}</h2>\n          <p class=\"small\">{{f13}}</p>\n          <form class=\"hero-form\" id=\"heroForm\" action=\"/api/waitlist/\" method=\"post\" novalidate data-fallback=\" You can also email us at {{email}}{{#phone}} or call {{phone}}{{/phone}}.\">\n            <div class=\"row2\">\n              <div class=\"field\">\n                <label class=\"visually-hidden\" for=\"hFirst\">First name</label>\n                <input id=\"hFirst\" name=\"firstName\" type=\"text\" autocomplete=\"given-name\" placeholder=\"First name\" required aria-describedby=\"hFirstMsg\">\n                <p class=\"msg\" id=\"hFirstMsg\"></p>\n              </div>\n              <div class=\"field\">\n                <label class=\"visually-hidden\" for=\"hLast\">Last name</label>\n                <input id=\"hLast\" name=\"lastName\" type=\"text\" autocomplete=\"family-name\" placeholder=\"Last name\" required aria-describedby=\"hLastMsg\">\n                <p class=\"msg\" id=\"hLastMsg\"></p>\n              </div>\n            </div>\n\n            <div class=\"field\">\n              <label class=\"visually-hidden\" for=\"hEmail\">Email address</label>\n              <input id=\"hEmail\" name=\"email\" type=\"email\" inputmode=\"email\" autocomplete=\"email\" placeholder=\"Email address\" required aria-describedby=\"hEmailMsg\">\n              <p class=\"msg\" id=\"hEmailMsg\"></p>\n            </div>\n\n            <div class=\"field\">\n              <label class=\"visually-hidden\" for=\"hPhone\">Mobile number</label>\n              <input id=\"hPhone\" name=\"phone\" type=\"tel\" inputmode=\"tel\" autocomplete=\"tel\" placeholder=\"Mobile number\" aria-describedby=\"hPhoneMsg\">\n              <p class=\"msg\" id=\"hPhoneMsg\"></p>\n            </div>\n\n            <div class=\"field consent\">\n              <label class=\"check\" for=\"hConsent\">\n                <input id=\"hConsent\" name=\"consent\" type=\"checkbox\" required aria-describedby=\"hConsentMsg\">\n                <span>{{f14}}</span>\n              </label>\n              <p class=\"msg\" id=\"hConsentMsg\"></p>\n            </div>\n\n            <!-- Spam trap: hidden from people, filled in by bots. -->\n            <div class=\"hp\" aria-hidden=\"true\">\n              <label for=\"hCompany\">Company</label>\n              <input id=\"hCompany\" name=\"company\" type=\"text\" tabindex=\"-1\" autocomplete=\"off\">\n            </div>\n            <input type=\"hidden\" name=\"startedAt\" id=\"hStartedAt\" value=\"\">\n\n            <button class=\"btn-submit\" type=\"submit\">{{f15}}</button>\n            <p class=\"form-status\" id=\"heroStatus\" role=\"alert\" aria-live=\"assertive\"></p>\n            <p class=\"reassure\">{{f16}}</p>\n          </form>\n        </div>\n      </div>\n    </div>\n  ",
+   "template": "\n    <!-- Client photography of the practice (Oct 2026). Background image, so the container is aria-hidden. -->\n    <div class=\"hero-bg\" aria-hidden=\"true\">\n      <img src=\"{{f1}}\" alt=\"{{f2}}\" width=\"2111\" height=\"745\" class=\"pano\" style=\"--pos: 48% 50%; --pos-m: 34% 50%\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">\n    </div>\n\n    <div class=\"wrap hero-grid\">\n      <div class=\"hero-copy\">\n        <p class=\"rule-eyebrow anim a1\">{{#openingDate}}{{f3}}{{/openingDate}}{{^openingDate}}{{f4}}{{/openingDate}} {{f5}}</p>\n        <h1 class=\"anim a2\">{{f6}}</h1>\n        <!-- Mobile only: a real photo of the practice under the headline. Uses the same file as the\n             hero background, so phones download it once. Above the fold, so it is not lazy-loaded. -->\n        <figure class=\"hero-photo m-only anim a3\"><img src=\"{{f1}}\" alt=\"{{f2}}\" width=\"2111\" height=\"745\" class=\"pano\" style=\"--pos: 62% 50%\" loading=\"eager\" decoding=\"async\"></figure>\n        <p class=\"lead anim a3 m-hide\">{{f7}}</p>\n\n        <ul class=\"trust anim a4\">\n          {{[L1]}}<li>\n            <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <path d=\"M8 13.4C6.1 12 2.6 9.7 2.6 6.9A2.9 2.9 0 0 1 8 5.4a2.9 2.9 0 0 1 5.4 1.5c0 2.8-3.5 5.1-5.4 6.5Z\"/>\n            </svg>\n            <span>{{f8}}</span>\n          </li>{{[/L1]}}\n          {{[L1]}}<li>\n            <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <path d=\"M7 2.2 8.1 5 11 6.1 8.1 7.2 7 10 5.9 7.2 3 6.1 5.9 5Z\"/>\n              <path d=\"M11.9 9.6l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5Z\"/>\n            </svg>\n            <span>{{f9}}</span>\n          </li>{{[/L1]}}\n          {{[L1]}}<li>\n            <svg viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">\n              <circle cx=\"8\" cy=\"8\" r=\"5.9\"/>\n              <path d=\"M5.5 8.2 7.2 9.9l3.4-3.6\"/>\n            </svg>\n            <span>{{f10}}</span>\n          </li>{{[/L1]}}\n        </ul>\n        <div class=\"cta-row anim a5\"><a class=\"btn btn-primary\" href=\"#book\">{{f17}}</a></div>\n      </div>\n    </div>\n  ",
    "fields": [
     {
      "id": "f1",
@@ -92,40 +92,10 @@
      "value": "Family focused"
     },
     {
-     "id": "f11",
-     "label": "Small heading above",
-     "type": "richtext",
-     "value": "Founding patients waitlist"
-    },
-    {
-     "id": "f12",
-     "label": "Heading",
-     "type": "richtext",
-     "value": "Be first through the <em>door</em>."
-    },
-    {
-     "id": "f13",
-     "label": "Paragraph",
-     "type": "richtext",
-     "value": "<span class=\"m-hide\">Leave your details and you will hear from us before the books open publicly.</span><span class=\"m-only\">Be first to hear when the books open.</span>"
-    },
-    {
-     "id": "f14",
-     "label": "Words",
-     "type": "richtext",
-     "value": "I agree to Lava Street Dental contacting me about opening and appointments, and I’ve read the <a href=\"privacy-policy/index.html\">Privacy Policy</a>."
-    },
-    {
-     "id": "f15",
+     "id": "f17",
      "label": "Button words",
      "type": "text",
-     "value": "Reserve my place"
-    },
-    {
-     "id": "f16",
-     "label": "Paragraph",
-     "type": "richtext",
-     "value": "No spam, just opening news and your invitation."
+     "value": "Book now"
     }
    ],
    "lists": [
@@ -291,13 +261,13 @@
      "id": "f23",
      "label": "Link address",
      "type": "href",
-     "value": "#waitlist"
+     "value": "#book"
     },
     {
      "id": "f24",
      "label": "Link words",
      "type": "text",
-     "value": "Join the waitlist to meet her"
+     "value": "Book an appointment with Dr Meg"
     }
    ],
    "lists": [
@@ -471,7 +441,7 @@
     "id": "opening"
    },
    "before": "\n\n  <!-- ======================= OPENING TIMELINE ======================= -->\n  ",
-   "template": "\n    <div class=\"wrap\">\n      <div class=\"head split rise\">\n        <p class=\"eyebrow\">{{f1}}</p>\n        <h2 class=\"d2\">{{f2}}</h2>\n        <p class=\"lead\">{{f3}}</p>\n      </div>\n\n      <figure class=\"m-photo m-only rise\"><img src=\"{{f4}}\" srcset=\"{{f6}}\" sizes=\"189vw\" alt=\"{{f5}}\" width=\"2100\" height=\"749\" class=\"pano\" style=\"--pos: 36% 50%\" loading=\"lazy\" decoding=\"async\"></figure>\n\n      <ol class=\"steps rise\">\n        {{[L1]}}<li>\n          <span class=\"when\">{{f7}}</span>\n          <h3>{{f8}}</h3>\n          <p>{{f9}}</p>\n        </li>{{[/L1]}}\n        {{[L1]}}<li>\n          <span class=\"when\">{{f10}}</span>\n          <h3>{{f11}}</h3>\n          <p>{{f12}}</p>\n        </li>{{[/L1]}}\n        {{[L1]}}<li>\n          <span class=\"when\">{{f13}}</span>\n          <h3>{{#openingDate}}{{openingDate}}{{/openingDate}}{{^openingDate}}{{f14}}{{/openingDate}}</h3>\n          <p>{{f15}} {{#streetAddress}}{{f16}}{{/streetAddress}}{{^streetAddress}}{{f17}}{{/streetAddress}}{{f18}}</p>\n        </li>{{[/L1]}}\n      </ol>\n    </div>\n  ",
+   "template": "\n    <div class=\"wrap\">\n      <div class=\"head split rise\">\n        <p class=\"eyebrow\">{{f1}}</p>\n        <h2 class=\"d2\">{{f2}}</h2>\n        <p class=\"lead\">{{f3}}</p>\n      </div>\n\n      <figure class=\"m-photo m-only rise\"><img src=\"{{f4}}\" srcset=\"{{f6}}\" sizes=\"189vw\" alt=\"{{f5}}\" width=\"2100\" height=\"749\" class=\"pano\" style=\"--pos: 36% 50%\" loading=\"lazy\" decoding=\"async\"></figure>\n\n      <ol class=\"steps rise\">\n        {{[L1]}}<li>\n          <span class=\"when\">{{f13}}</span>\n          <h3>{{#openingDate}}{{openingDate}}{{/openingDate}}{{^openingDate}}{{f14}}{{/openingDate}}</h3>\n          <p>{{f15}} {{#streetAddress}}{{f16}}{{/streetAddress}}{{^streetAddress}}{{f17}}{{/streetAddress}}{{f18}}</p>\n        </li>{{[/L1]}}\n      </ol>\n      <div class=\"cta-row rise\"><a class=\"btn btn-primary\" href=\"#book\">{{f19}}</a></div>\n    </div>\n  ",
    "fields": [
     {
      "id": "f1",
@@ -514,42 +484,6 @@
      "of": "f4"
     },
     {
-     "id": "f7",
-     "label": "Words",
-     "type": "richtext",
-     "value": "Now"
-    },
-    {
-     "id": "f8",
-     "label": "Small heading",
-     "type": "richtext",
-     "value": "Join the waitlist"
-    },
-    {
-     "id": "f9",
-     "label": "Paragraph",
-     "type": "richtext",
-     "value": "Leave your email and you will be among the first to hear when the books open. No obligation, and nothing else in your inbox."
-    },
-    {
-     "id": "f10",
-     "label": "Words",
-     "type": "richtext",
-     "value": "Before opening"
-    },
-    {
-     "id": "f11",
-     "label": "Small heading",
-     "type": "richtext",
-     "value": "Choose your time"
-    },
-    {
-     "id": "f12",
-     "label": "Paragraph",
-     "type": "richtext",
-     "value": "Waitlist patients get first pick of appointments, including the after-school and early-morning slots that go quickly."
-    },
-    {
      "id": "f13",
      "label": "Words",
      "type": "richtext",
@@ -583,7 +517,13 @@
      "id": "f18",
      "label": "Words",
      "type": "text",
-     "value": ", Warrnambool. We will confirm the date by email as soon as the fit-out is signed off."
+     "value": ", Warrnambool."
+    },
+    {
+     "id": "f19",
+     "label": "Button words",
+     "type": "text",
+     "value": "Book now"
     }
    ],
    "lists": [
@@ -591,96 +531,6 @@
      "id": "L1",
      "label": "Timeline steps",
      "item": "Step"
-    }
-   ]
-  },
-  {
-   "key": "s5",
-   "kind": "content",
-   "label": "Why join",
-   "tag": "section",
-   "attrs": {
-    "class": "band why"
-   },
-   "before": "\n\n  <!-- ======================= WHY JOIN ======================= -->\n  ",
-   "template": "\n    <div class=\"wrap why-grid\">\n      <div class=\"rise\">\n        <div class=\"head\">\n          <p class=\"eyebrow\">{{f1}}</p>\n          <h2 class=\"d2\">{{f2}}</h2>\n        </div>\n        <ul class=\"benefits\">\n          {{[L1]}}<li>\n            <h3>{{f3}}</h3>\n            <p>{{f4}}</p>\n          </li>{{[/L1]}}\n          {{[L1]}}<li>\n            <h3>{{f5}}</h3>\n            <p>{{f6}}</p>\n          </li>{{[/L1]}}\n          {{[L1]}}<li>\n            <h3>{{f7}}</h3>\n            <p>{{f8}}</p>\n          </li>{{[/L1]}}\n        </ul>\n      </div>\n\n      <div class=\"why-media rise\">\n        <div class=\"frame r-tall\">\n          <img src=\"{{f9}}\" srcset=\"{{f11}}\" sizes=\"(min-width: 860px) 1780px, (min-width: 600px) 1640px, 760px\" alt=\"{{f10}}\" width=\"2111\" height=\"745\" class=\"pano\" style=\"--pos: 78% 50%; --pos-m: 72% 50%\" loading=\"lazy\" decoding=\"async\">\n        </div>\n      </div>\n    </div>\n  ",
-   "fields": [
-    {
-     "id": "f1",
-     "label": "Small heading above",
-     "type": "richtext",
-     "value": "Founding patients"
-    },
-    {
-     "id": "f2",
-     "label": "Heading",
-     "type": "richtext",
-     "value": "Why join the <em>waitlist</em>?"
-    },
-    {
-     "id": "f3",
-     "label": "Small heading",
-     "type": "richtext",
-     "value": "First pick of appointments"
-    },
-    {
-     "id": "f4",
-     "label": "Paragraph",
-     "type": "richtext",
-     "value": "Waitlist patients are contacted before the books open publicly, so you can choose a time that fits around school and work."
-    },
-    {
-     "id": "f5",
-     "label": "Small heading",
-     "type": "richtext",
-     "value": "A proper introduction"
-    },
-    {
-     "id": "f6",
-     "label": "Paragraph",
-     "type": "richtext",
-     "value": "You will hear directly from Dr Meg about how the practice runs, what to expect at a first visit, and how to bring an anxious family member along."
-    },
-    {
-     "id": "f7",
-     "label": "Small heading",
-     "type": "richtext",
-     "value": "Quiet updates, nothing more"
-    },
-    {
-     "id": "f8",
-     "label": "Paragraph",
-     "type": "richtext",
-     "value": "A short note as the fit-out progresses and when the opening date is locked in. No marketing, and you can unsubscribe any time."
-    },
-    {
-     "id": "f9",
-     "label": "Photo",
-     "type": "image",
-     "value": "assets/images/lava-street-dental-reception-waiting-area.webp",
-     "original": "assets/images/lava-street-dental-reception-waiting-area.webp",
-     "width": "2111",
-     "height": "745"
-    },
-    {
-     "id": "f10",
-     "label": "Photo description",
-     "type": "alt",
-     "value": "Reception and waiting area at Lava Street Dental, Warrnambool"
-    },
-    {
-     "id": "f11",
-     "label": "Photo sizes",
-     "type": "srcset",
-     "value": "assets/images/lava-street-dental-reception-waiting-area-480.webp 480w, assets/images/lava-street-dental-reception-waiting-area-800.webp 800w, assets/images/lava-street-dental-reception-waiting-area-1200.webp 1200w, assets/images/lava-street-dental-reception-waiting-area-1600.webp 1600w, assets/images/lava-street-dental-reception-waiting-area-2000.webp 2000w, assets/images/lava-street-dental-reception-waiting-area.webp 2111w",
-     "of": "f9"
-    }
-   ],
-   "lists": [
-    {
-     "id": "L1",
-     "label": "Reasons",
-     "item": "Reason"
     }
    ]
   },
@@ -860,19 +710,19 @@
      "id": "f7",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "A new practice in the middle of Warrnambool, taking names now. We would love to look after your family."
+     "value": "A new practice in the middle of Warrnambool. We would love to look after your family."
     },
     {
      "id": "f8",
      "label": "Button link",
      "type": "href",
-     "value": "#waitlist"
+     "value": "#book"
     },
     {
      "id": "f9",
      "label": "Button words",
      "type": "text",
-     "value": "Join the waitlist"
+     "value": "Book an appointment"
     },
     {
      "id": "f10",
@@ -889,11 +739,10 @@
   "section:2",
   "section:3",
   "section:4",
-  "section:5",
-  "section:6"
+  "section:5"
  ],
  "mainEnd": "\n\n",
  "afterMain": "</main>\n\n<!-- ======================= FOOTER ======================= -->\n",
  "footer": "<footer class=\"foot\">\n  <div class=\"wrap\">\n    <div class=\"foot-grid\">\n      {{[L1]}}<div>\n        <a href=\"index.html\" class=\"wordmark\" aria-label=\"Lava Street Dental — home\"><img src=\"assets/images/logo-light.svg\" alt=\"\" width=\"1000\" height=\"414\" decoding=\"async\"></a>\n        <p class=\"blurb\">{{f1}}</p>\n      </div>{{[/L1]}}\n      {{[L1]}}<div>\n        <h2 class=\"foot-h\">{{f2}}</h2>\n        <ul>\n          {{[L2]}}<li><a href=\"about/index.html\">{{f3}}</a></li>{{[/L2]}}\n          {{[L2]}}<li><a href=\"meet-the-team/index.html\">{{f4}}</a></li>{{[/L2]}}\n          {{[L2]}}<li><a href=\"services/index.html\">{{f5}}</a></li>{{[/L2]}}\n          {{[L2]}}<li><a href=\"contact/index.html\">{{f6}}</a></li>{{[/L2]}}\n        </ul>\n      </div>{{[/L1]}}\n      {{[L1]}}<div>\n        <h2 class=\"foot-h\">{{f7}}</h2>\n        <ul>\n          {{[L3]}}<li><a href=\"services/general-dentistry/check-ups-and-cleans/index.html\">{{f8}}</a></li>{{[/L3]}}{{[L3]}}<li><a href=\"services/general-dentistry/dental-fillings/index.html\">{{f9}}</a></li>{{[/L3]}}{{[L3]}}<li><a href=\"services/dental-implants/index.html\">{{f10}}</a></li>{{[/L3]}}{{[L3]}}<li><a href=\"services/restorative-dentistry/root-canal-treatment/index.html\">{{f11}}</a></li>{{[/L3]}}{{[L3]}}<li><a href=\"services/general-dentistry/childrens-dentistry/index.html\">{{f12}}</a></li>{{[/L3]}}{{[L3]}}<li><a href=\"services/restorative-dentistry/tooth-extractions/index.html\">{{f13}}</a></li>{{[/L3]}}\n        </ul>\n      </div>{{[/L1]}}\n      {{[L1]}}<div>\n        <h2 class=\"foot-h\">{{f14}}</h2>\n        <ul>\n          {{[L4]}}<li><a href=\"dentist-warrnambool/index.html\">{{f15}}</a></li>{{[/L4]}}{{[L4]}}<li><a href=\"dentist-dennington/index.html\">{{f16}}</a></li>{{[/L4]}}{{[L4]}}<li><a href=\"dentist-allansford/index.html\">{{f17}}</a></li>{{[/L4]}}{{[L4]}}<li><a href=\"dentist-koroit/index.html\">{{f18}}</a></li>{{[/L4]}}{{[L4]}}<li><a href=\"dentist-port-fairy/index.html\">{{f19}}</a></li>{{[/L4]}}\n        </ul>\n      </div>{{[/L1]}}\n      {{[L1]}}<div>\n        <h2 class=\"foot-h\">{{f20}}</h2>\n        <ul>\n          <li>{{addressStreet}}</li>\n          <li>{{localityLine}}</li>\n          {{#phone}}<li><a href=\"{{phoneHref}}\">{{phone}}</a></li>{{/phone}}\n          {{#email}}<li><a href=\"mailto:{{email}}\">{{email}}</a></li>{{/email}}\n          {{#hours}}<li>{{{hoursHtml}}}</li>{{/hours}}\n        </ul>\n      </div>{{[/L1]}}\n    </div>\n    <div class=\"foot-base\">\n      <p class=\"disclaimer\">{{f21}}</p>\n      <div class=\"foot-legal\">\n        <span>{{f22}}</span>\n        <span>\n          <a href=\"privacy-policy/index.html\">{{f23}}</a>\n        </span>\n      </div>\n    </div>\n  </div>\n</footer>",
- "tail": "\n<script src=\"assets/js/site.js\" defer></script>\n\n<script>\n(function () {\n  'use strict';\n  var body = document.body;\n  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n  /* ---------- Hero capture form ----------\n       Inline validation, then a POST to /api/waitlist/ (Vercel function, emails\n       via SMTP2GO). On success the card swaps to a confirmation. */\n  var heroForm = document.getElementById('heroForm');\n  var captureInner = document.getElementById('captureInner');\n  var heroStatus = document.getElementById('heroStatus');\n  var started = document.getElementById('hStartedAt');\n  if (started) { started.value = String(Date.now()); }\n\n  function auPhone(v) {\n    var d = v.replace(/[\\s().-]/g, '');\n    if (d.indexOf('+61') === 0) { d = '0' + d.slice(3); }\n    return /^0[2-478]\\d{8}$/.test(d);\n  }\n  var RULES = [\n    { id: 'hFirst', key: 'firstName', msg: 'We just need a first name.', test: function (v) { return v.length > 0; } },\n    { id: 'hLast', key: 'lastName', msg: 'And a last name.', test: function (v) { return v.length > 0; } },\n    { id: 'hEmail', key: 'email', msg: 'Could you check that email address?', test: function (v) { return /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v); } },\n    { id: 'hPhone', key: 'phone', msg: 'Please enter an Australian number, for example 0412 345 678.', test: function (v) { return v === '' || auPhone(v); } },\n    { id: 'hConsent', key: 'consent', msg: 'Please tick the box so we can contact you.', check: true, test: function () { return document.getElementById('hConsent').checked; } }\n  ];\n  function valueOf(rule) { var el = document.getElementById(rule.id); return rule.check ? '' : el.value.trim(); }\n  function mark(rule, ok, text) {\n    var input = document.getElementById(rule.id);\n    var msg = document.getElementById(rule.id + 'Msg');\n    input.setAttribute('aria-invalid', ok ? 'false' : 'true');\n    msg.textContent = ok ? '' : (text || rule.msg);\n    return ok;\n  }\n  RULES.forEach(function (rule) {\n    var input = document.getElementById(rule.id);\n    input.addEventListener(rule.check ? 'change' : 'blur', function () {\n      if (rule.check || input.value.trim() !== '' || input.getAttribute('aria-invalid') === 'true') {\n        mark(rule, rule.test(valueOf(rule)));\n      }\n    });\n    if (!rule.check) {\n      input.addEventListener('input', function () {\n        if (input.getAttribute('aria-invalid') === 'true' && rule.test(valueOf(rule))) { mark(rule, true); }\n      });\n    }\n  });\n\n  function showDone(name) {\n    captureInner.innerHTML = '';\n    var done = document.createElement('div');\n    done.className = 'capture-done';\n    var h = document.createElement('h2');\n    h.className = 'capture-h';\n    h.textContent = 'You\\u2019re on the list, ' + name + '.';\n    var p1 = document.createElement('p');\n    p1.className = 'small';\n    p1.textContent = 'Thank you. We have sent a confirmation to your email, and you will hear from us before the books open publicly.';\n    done.appendChild(h);\n    done.appendChild(p1);\n    captureInner.appendChild(done);\n    captureInner.setAttribute('role', 'status');\n    h.setAttribute('tabindex', '-1');\n    h.focus({ preventScroll: true });\n  }\n\n  var sending = false;\n  heroForm.addEventListener('submit', function (e) {\n    e.preventDefault();\n    if (sending) { return; }\n    heroStatus.textContent = '';\n    var firstBad = null;\n    RULES.forEach(function (rule) {\n      var ok = mark(rule, rule.test(valueOf(rule)));\n      if (!ok && !firstBad) { firstBad = document.getElementById(rule.id); }\n    });\n    if (firstBad) { firstBad.focus(); return; }\n\n    var button = heroForm.querySelector('.btn-submit');\n    var label = button.textContent;\n    sending = true;\n    button.disabled = true;\n    button.setAttribute('aria-busy', 'true');\n    button.textContent = 'Sending\\u2026';\n    var payload = {\n      firstName: document.getElementById('hFirst').value.trim(),\n      lastName: document.getElementById('hLast').value.trim(),\n      email: document.getElementById('hEmail').value.trim(),\n      phone: document.getElementById('hPhone').value.trim(),\n      consent: document.getElementById('hConsent').checked,\n      company: document.getElementById('hCompany').value,\n      startedAt: started ? started.value : ''\n    };\n    fetch('/api/waitlist/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })\n      .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (data) { data.status = r.status; return data; }); })\n      .then(function (data) {\n        if (data.ok) { showDone(payload.firstName); return; }\n        if (data.fields) {\n          var first = null;\n          RULES.forEach(function (rule) {\n            if (data.fields[rule.key]) { mark(rule, false, data.fields[rule.key]); if (!first) { first = document.getElementById(rule.id); } }\n          });\n          if (first) { first.focus(); }\n        }\n        heroStatus.textContent = (data.error || 'Sorry, something went wrong.') + FALLBACK;\n      })\n      .catch(function () {\n        heroStatus.textContent = 'We could not reach the server. Please check your connection and try again.' + FALLBACK;\n      })\n      .then(function () {\n        sending = false;\n        if (document.body.contains(button)) {\n          button.disabled = false;\n          button.removeAttribute('aria-busy');\n          button.textContent = label;\n        }\n      });\n  });\n  var FALLBACK = heroForm.getAttribute('data-fallback') || '';\n\n  /* ---------- Smooth anchors, offset for the sticky masthead ---------- */\n  document.addEventListener('click', function (e) {\n    var link = e.target.closest('a[href^=\"#\"]');\n    if (!link) { return; }\n    var id = link.getAttribute('href');\n    if (id === '#') { e.preventDefault(); return; }\n    var target = document.querySelector(id);\n    if (!target) { return; }\n    e.preventDefault();\n    var y = target === body ? 0 : target.getBoundingClientRect().top + window.scrollY - 84;\n    window.scrollTo({ top: Math.max(y, 0), behavior: still ? 'auto' : 'smooth' });\n    if (id !== '#top') { history.replaceState(null, '', id); }\n    if (target !== body) {\n      if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); }\n      target.focus({ preventScroll: true });\n    }\n  });\n\n  /* ---------- Image slots: hide a missing file so the warm placeholder behind it\n       reads cleanly. Delete once assets/images/ is populated. ---------- */\n  function hideIfBroken(img) {\n    if (img.complete && img.naturalWidth === 0) { img.style.visibility = 'hidden'; }\n  }\n  document.addEventListener('error', function (e) {\n    if (e.target.tagName === 'IMG') { e.target.style.visibility = 'hidden'; }\n  }, true);\n  Array.prototype.forEach.call(document.images, hideIfBroken);\n}());\n</script>\n</body>\n</html>\n"
+ "tail": "\n<script src=\"assets/js/site.js\" defer></script>\n\n<script>\n(function () {\n  'use strict';\n  var body = document.body;\n  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;\n\n  /* ---------- Smooth anchors, offset for the sticky masthead ---------- */\n  document.addEventListener('click', function (e) {\n    var link = e.target.closest('a[href^=\"#\"]');\n    if (!link) { return; }\n    var id = link.getAttribute('href');\n    if (id === '#') { e.preventDefault(); return; }\n    var target = document.querySelector(id);\n    if (!target) { return; }\n    e.preventDefault();\n    var y = target === body ? 0 : target.getBoundingClientRect().top + window.scrollY - 84;\n    window.scrollTo({ top: Math.max(y, 0), behavior: still ? 'auto' : 'smooth' });\n    if (id !== '#top') { history.replaceState(null, '', id); }\n    if (target !== body) {\n      if (!target.hasAttribute('tabindex')) { target.setAttribute('tabindex', '-1'); }\n      target.focus({ preventScroll: true });\n    }\n  });\n\n  /* ---------- Image slots: hide a missing file so the warm placeholder behind it\n       reads cleanly. Delete once assets/images/ is populated. ---------- */\n  function hideIfBroken(img) {\n    if (img.complete && img.naturalWidth === 0) { img.style.visibility = 'hidden'; }\n  }\n  document.addEventListener('error', function (e) {\n    if (e.target.tagName === 'IMG') { e.target.style.visibility = 'hidden'; }\n  }, true);\n  Array.prototype.forEach.call(document.images, hideIfBroken);\n}());\n</script>\n</body>\n</html>\n"
 }

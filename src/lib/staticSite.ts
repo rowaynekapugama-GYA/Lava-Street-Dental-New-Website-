@@ -12,13 +12,17 @@
  *
  * Two switches from Site Settings act on the page before step 2 (v1.4.0), so they work on whatever wording
  * the dashboard holds, with no page edits:
- *    onlineBooking: with a booking link set, every booking button opens the booking portal in a new tab under
- *      its open-practice label ("Book an appointment"), in or out of opening-soon mode (bookingButtons).
+ *    onlineBooking: with a booking link set, every booking button opens the booking portal in a new tab
+ *      (bookingButtons). Since v1.5.0 there is no waitlist: with the switch off, or no link, the same buttons
+ *      go to the contact page, in either opening mode. The header and mobile menu button reads "Book now".
  *    emailActive: while off, the public email address is treated as empty, so everything that depends on it
  *      is hidden, and the few sentences built around it fall back to the phone number (emailOffFallbacks).
+ * And one more (v1.5.0): opening soon or open is worked out from Site Settings > Opening mode and the opening
+ * day (src/lib/opening.ts), so the site turns into an open practice on the day with no page edits.
  */
 import type { Page } from './parts'
 import type { SiteSettings } from './site'
+import { withOpening } from './opening'
 
 export const escHtml = (v: unknown) =>
   String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -44,20 +48,40 @@ export function bookingLink(s: SiteSettings): string {
 /** The public email address, or '' while it is switched off (Site Settings > Email address is working). */
 export const publicEmail = (s: SiteSettings) => (s.emailActive ? String(s.emails?.public || '').trim() : '')
 
-// A booking button as every page has it: in opening-soon mode it goes to the waitlist form, otherwise to the
-// contact page, and its label switches the same way.
-const BOOK_BUTTON = /<a ([^>]*?)href="\{\{#preOpening\}\}[^"{}]*#waitlist\{\{\/preOpening\}\}\{\{\^preOpening\}\}[^"{}]*\{\{\/preOpening\}\}"([^>]*)>\{\{#preOpening\}\}(?:(?!<\/a>)[\s\S])*?\{\{\/preOpening\}\}\{\{\^preOpening\}\}((?:(?!<\/a>)[\s\S])*?)\{\{\/preOpening\}\}<\/a>/g
+// A booking button as every page has it: in opening-soon mode it went to the waitlist form (until v1.5.0),
+// otherwise to the contact page, and its label switched the same way. Groups: attributes before the href,
+// the open-practice address, attributes after it, the open-practice label.
+const BOOK_BUTTON = /<a ([^>]*?)href="\{\{#preOpening\}\}[^"{}]*#waitlist\{\{\/preOpening\}\}\{\{\^preOpening\}\}([^"{}]*)\{\{\/preOpening\}\}"([^>]*)>\{\{#preOpening\}\}(?:(?!<\/a>)[\s\S])*?\{\{\/preOpening\}\}\{\{\^preOpening\}\}((?:(?!<\/a>)[\s\S])*?)\{\{\/preOpening\}\}<\/a>/g
+
+// Any other link to the booking: "#book" (v1.5.0, for buttons and links added in the page) or an old
+// "#waitlist" link the dashboard may still hold. Groups: attributes before and after the href.
+const BOOK_LINK = /<a\b([^>]*?)\shref="[^"]*#(?:waitlist|book)"([^>]*)>/g
+
+/** The page the booking buttons fall back to while online booking is off: the contact page. */
+export const CONTACT_PATH = '/contact/'
 
 /**
- * Online booking on: every booking button opens the portal in a new tab, with its open-practice label.
- * Nothing else about opening-soon mode changes (the waitlist form and its own links stay).
- * data-book is what site.js reports as the book_online event.
+ * v1.5.0: every booking button opens the booking portal in a new tab, with its own Book wording in the page
+ * and "Book now" in the header and the mobile menu. With online booking off, or no link, they go to the
+ * contact page instead. data-book is what site.js reports as the book_online event.
  */
 export function bookingButtons(template: string, s: SiteSettings): string {
   const url = bookingLink(s)
-  if (!url) return template
-  return template.replace(BOOK_BUTTON, (_all, before: string, after: string, label: string) =>
-    `<a ${before}href="${escHtml(url)}" target="_blank" rel="noopener" data-book${after}>${label}</a>`)
+  // an <a> opening tag to the portal, keeping its other attributes (class, data-pdh in the editor)
+  const strip = (x: string) => x.replace(/\s*\b(?:target|rel)="[^"]*"/g, '').replace(/\s*\bdata-book\b/g, '')
+  const portalTag = (before: string, after: string) => {
+    const b = strip(before).trim()
+    return `<a ${b ? `${b} ` : ''}href="${escHtml(url)}" target="_blank" rel="noopener" data-book${strip(after)}>`
+  }
+  const one = (part: string, chrome: boolean) => part
+    .replace(BOOK_BUTTON, (_all, before: string, openHref: string, after: string, label: string) => {
+      const words = chrome ? 'Book now' : label
+      return url ? `${portalTag(before, after)}${words}</a>` : `<a ${before}href="${openHref}"${after}>${words}</a>`
+    })
+    .replace(BOOK_LINK, (_all, before: string, after: string) => (url ? portalTag(before, after) : `<a${before} href="${CONTACT_PATH}"${after}>`))
+  // the header and the mobile menu come before <main>
+  const cut = template.indexOf('<main')
+  return cut < 0 ? one(template, false) : one(template.slice(0, cut), true) + one(template.slice(cut), false)
 }
 
 const reEsc = (v: string) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -289,7 +313,9 @@ export function analyticsTags(t: { ga4?: string; metaPixel?: string } | undefine
 const SEO_MARK = /<!-- @seo:[^>]*-->/
 
 /** The finished page: details filled in, SEO tags added, tracking added when set. */
-export function finishPage(template: string, page: Page, s: SiteSettings, errors?: string[]): string {
+export function finishPage(template: string, page: Page, settings: SiteSettings, errors?: string[], today?: string): string {
+  // opening soon or open, from Opening mode and the opening day (v1.5.0); today is only given by the checks
+  const s = withOpening(settings, today)
   const ctx = ctxFor(s)
   let source = bookingButtons(template, s)
   if (!ctx.email) source = emailOffFallbacks(source, String(s.emails?.public || '').trim())

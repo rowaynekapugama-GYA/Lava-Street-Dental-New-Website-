@@ -48,8 +48,8 @@ export async function openingChecklist(payload: Payload, s: SiteSettings): Promi
       }
     }
   }
-  // the privacy policy must exist and be linked before the waitlist collects details
+  // the privacy policy must exist and be linked before the contact form collects details
   const privacy = (res.docs as unknown as PageDoc[]).find((d) => d.pageSlug === 'privacy-policy')
-  if (!privacy) out.push({ label: 'Privacy policy', detail: 'The waitlist collects names, emails and mobiles, so a privacy policy page is needed. Ask GYA.', href: '/admin/pages', gya: true })
+  if (!privacy) out.push({ label: 'Privacy policy', detail: 'The contact form collects names, emails and mobiles, so a privacy policy page is needed. Ask GYA.', href: '/admin/pages', gya: true })
   return out
 }

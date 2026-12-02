@@ -80,7 +80,7 @@
      "id": "f2",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Lava Street Dental is a dental practice at {{addressLine}}, Australia, opening in December 2026. In this policy, “we”, “us” and “our” mean Lava Street Dental."
+     "value": "Lava Street Dental is a dental practice at {{addressLine}}, Australia, opening on 16 December 2026. In this policy, “we”, “us” and “our” mean Lava Street Dental."
     },
     {
      "id": "f3",

@@ -1,6 +1,6 @@
 {
   "name": "lava-street-dental",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "private": true,
   "type": "module",
   "description": "Lava Street Dental website: static pages built from content/ at deploy time, with the GYA website dashboard at /admin (Payload, Neon Postgres, Vercel Blob).",
@@ -18,10 +18,12 @@
     "qa:switches": "tsx scripts/qa-switches.ts",
     "qa:banned": "node scripts/qa-banned.mjs",
     "qa:secrets": "node scripts/qa-secrets.mjs",
-    "qa": "npm run typecheck && npm run qa:parity && npm run qa:editor && npm run qa:switches && npm run qa:banned && npm run qa:secrets",
+    "qa": "npm run typecheck && npm run qa:parity && npm run qa:editor && npm run qa:switches && npm run qa:blog && npm run qa:access && npm run qa:banned && npm run qa:secrets",
     "payload": "payload",
     "migrate": "payload migrate",
-    "migrate:create": "payload migrate:create"
+    "migrate:create": "payload migrate:create",
+    "qa:blog": "tsx scripts/qa-blog.ts",
+    "qa:access": "tsx scripts/qa-access.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "6.3.1",
@@ -31,18 +33,27 @@
     "@payloadcms/next": "3.92.1",
     "@payloadcms/storage-vercel-blob": "3.92.1",
     "@payloadcms/ui": "3.92.1",
+    "@tiptap/core": "3.32.2",
+    "@tiptap/extension-image": "3.32.2",
+    "@tiptap/extension-link": "3.32.2",
+    "@tiptap/extensions": "3.32.2",
+    "@tiptap/pm": "3.32.2",
+    "@tiptap/react": "3.32.2",
+    "@tiptap/starter-kit": "3.32.2",
     "dotenv": "^18.0.4",
     "graphql": "^16.8.1",
     "next": "16.4.4",
     "payload": "3.92.1",
     "react": "19.2.9",
     "react-dom": "19.2.9",
+    "sanitize-html": "2.18.1",
     "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/sanitize-html": "2.16.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2"
   },

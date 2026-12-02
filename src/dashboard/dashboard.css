@@ -520,3 +520,22 @@ body.pd { font-size: 15px; -webkit-font-smoothing: antialiased; }
 .focal img { max-width: 100%; max-height: 220px; display: block; }
 .focal-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--pd-blue), 0 2px 8px rgb(0 0 0 / .35); pointer-events: none; }
 .pe-status.good { color: var(--pd-good); }
+
+/* ------------------------------------------------------------ blog post editor (v1.5.0, TipTap) */
+.tt { border: 1px solid #c3c8cf; border-radius: 6px; background: #fff; }
+.tt .tt-bar { position: sticky; top: var(--pd-top); z-index: 3; display: flex; flex-wrap: wrap; gap: 3px; padding: 6px; border-bottom: 1px solid var(--pd-line); background: var(--pd-panel); border-radius: 6px 6px 0 0; }
+.tt .tt-bar button { border: 1px solid transparent; background: none; border-radius: 4px; padding: 4px 8px; cursor: pointer; font-size: 13px; color: var(--pd-text); }
+.tt .tt-bar button:hover { background: var(--pd-bg); }
+.tt .tt-bar button.on { background: var(--pd-sky); border-color: var(--pd-line); font-weight: 600; }
+.tt .tt-bar .sep { width: 1px; background: var(--pd-line); margin: 2px 4px; }
+.tt .ProseMirror { min-height: 360px; padding: 14px 18px; outline: none; font-size: 15px; line-height: 1.65; }
+.tt .ProseMirror h2 { font-size: 21px; margin: 18px 0 8px; }
+.tt .ProseMirror h3 { font-size: 17px; margin: 16px 0 6px; }
+.tt .ProseMirror p { margin: 0 0 10px; }
+.tt .ProseMirror ul, .tt .ProseMirror ol { margin: 0 0 10px; padding-left: 22px; }
+.tt .ProseMirror a { color: var(--pd-blue); text-decoration: underline; }
+.tt .ProseMirror img { max-width: 100%; height: auto; border-radius: 6px; }
+.tt .ProseMirror img.ProseMirror-selectednode { outline: 3px solid var(--pd-blue); }
+.tt .ProseMirror p.is-editor-empty:first-child::before { content: attr(data-placeholder); color: var(--pd-muted); opacity: .7; float: left; height: 0; pointer-events: none; }
+.panel.ahpra { background: var(--pd-sky); }
+.panel.ahpra li + li { margin-top: 4px; }

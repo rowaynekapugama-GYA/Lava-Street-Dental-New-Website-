@@ -18,6 +18,7 @@ import {
   CHROME_SLUG, docToChrome, docToPage, mediaUrl, pageForFile, photoMaps, redirectFromDoc, settingsFileFromGlobal,
   type MediaDoc, type PageDoc, type RedirectDoc,
 } from '../src/sitekit/sync'
+import { postsForFile } from '../src/sitekit/posts'
 
 const OUT = path.resolve(process.argv[2] || path.join(process.cwd(), 'content'))
 
@@ -74,7 +75,11 @@ async function main() {
   const r = await payload.find({ collection: 'redirects', limit: 1000, depth: 0, pagination: false, overrideAccess: true, sort: 'createdAt' })
   write('redirects.json', (r.docs as unknown as RedirectDoc[]).map(redirectFromDoc))
 
-  console.log(`pull: ${pages.length} pages, the footer, Site Settings, SEO and ${r.docs.length} redirects written to ${path.relative(process.cwd(), OUT) || '.'}`)
+  // the blog (v1.5.0): published posts only; drafts never leave the dashboard
+  const posts = await postsForFile(payload)
+  write('posts.json', posts)
+
+  console.log(`pull: ${pages.length} pages, the footer, Site Settings, SEO, ${r.docs.length} redirects and ${posts.length} published blog posts written to ${path.relative(process.cwd(), OUT) || '.'}`)
   process.exit(0)
 }
 

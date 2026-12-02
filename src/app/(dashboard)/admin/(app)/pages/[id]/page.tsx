@@ -28,11 +28,11 @@ export default async function EditPage({ params, searchParams }: { params: Promi
 
   // where a button or link can point: this page's sections, the home page's sections, every page
   const all = await payload.find({ collection: 'pages', limit: 500, depth: 0, pagination: false, overrideAccess: true, select: { title: true, path: true, pageSlug: true, model: true }, sort: 'title' })
-  const targets: LinkTarget[] = []
+  // v1.5.0: #book opens the online booking portal in a new tab (or the contact page while online booking is off)
+  const targets: LinkTarget[] = [{ group: 'Booking', label: 'Book online (the booking portal, in a new tab)', href: '#book' }]
   const sectionTargets = (p: { sections: { key: string; label: string; attrs: Record<string, string | null>; template: string; hidden?: boolean }[] }, prefix: string, group: string) => {
     for (const s of p.sections) {
       if (s.attrs.id) targets.push({ group, label: s.label, href: `${prefix}#${s.attrs.id}` })
-      if (/\sid="waitlist"/.test(s.template)) targets.push({ group, label: 'Waitlist form', href: `${prefix}#waitlist` })
     }
   }
   sectionTargets(page, '', 'Sections on this page')

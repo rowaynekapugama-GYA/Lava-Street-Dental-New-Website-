@@ -10,6 +10,7 @@ import { Notice, TextArea, TextInput, Toggle, useUnsavedWarning } from '../ui/fi
 import { PublishButton } from '../ui/PublishButton'
 import { useToast } from '../ui/Toast'
 import { Icon } from '../ui/icons'
+import { longDay, openingState } from '@/lib/opening'
 
 export type SettingsState = {
   name: string
@@ -29,6 +30,8 @@ export type SettingsState = {
   // GYA
   siteUrl: string
   preOpening: boolean
+  openingDay: string
+  openingMode: string
   onlineBooking: boolean
   emailActive: boolean
   hoursSchema: string[]
@@ -83,6 +86,7 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
   // the whole Search Console tag can be pasted in: keep only its content value
   const gscValue = (v: string) => (/content="([^"]+)"/.exec(v)?.[1] ?? v).trim()
   const gscBad = !!s.tracking.gscVerification.trim() && !/^[A-Za-z0-9_-]{20,100}$/.test(gscValue(s.tracking.gscVerification))
+  const opening = openingState({ preOpening: s.preOpening, openingDay: s.openingDay, openingMode: s.openingMode })
   const gtmBad = !!s.tracking.gtmId.trim() && !/^GTM-[A-Z0-9]+$/.test(s.tracking.gtmId.trim().toUpperCase())
 
   async function save() {
@@ -95,6 +99,7 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
     if (badEmail) { toast(`This address does not look right: ${badEmail}`, 'bad'); return }
     if (isAdmin && gscBad) { toast('The Search Console verification should be the content value of its HTML tag.', 'bad'); return }
     if (isAdmin && gtmBad) { toast('The Google Tag Manager ID should look like GTM-ML7789N3.', 'bad'); return }
+    if (isAdmin && s.openingDay.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(s.openingDay.trim())) { toast('The opening day should be a date.', 'bad'); return }
     setBusy(true)
     const lines = (a: string[]) => a.map((x) => x.trim()).filter(Boolean).map((line) => ({ line }))
     const body: Record<string, unknown> = {
@@ -106,9 +111,10 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
     }
     if (isAdmin) {
       Object.assign(body, {
-        region: s.region.trim(), siteUrl: s.siteUrl.trim().replace(/\/+$/, ''), preOpening: s.preOpening, onlineBooking: s.onlineBooking, emailActive: s.emailActive, hoursSchema: lines(s.hoursSchema),
+        region: s.region.trim(), siteUrl: s.siteUrl.trim().replace(/\/+$/, ''), preOpening: s.preOpening, openingDay: s.openingDay.trim() || null, openingMode: s.openingMode || 'auto', onlineBooking: s.onlineBooking, emailActive: s.emailActive, hoursSchema: lines(s.hoursSchema),
         paymentAccepted: lines(s.paymentAccepted), formRecipients: s.formRecipients.map((x) => x.trim()).filter(Boolean).map((email) => ({ email })),
         tracking: { ga4: s.tracking.ga4.trim(), metaPixel: s.tracking.metaPixel.trim(), gtmId: s.tracking.gtmId.trim().toUpperCase(), gscVerification: gscValue(s.tracking.gscVerification) },
+        features: { blog: s.features.blog, beforeAfter: s.features.beforeAfter },
       })
     }
     try {
@@ -158,8 +164,10 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
             <Lines id="hours" label="Opening hours" value={s.hours} onChange={(v) => set({ hours: v })} placeholder="Monday to Thursday: 8:30am to 5:30pm"
               help={ph(s.hours, 'One line each, exactly as they should read on the website. Shown in the footer and on the contact page.')} />
             <TextInput id="openingDate" label="Opening date" value={s.openingDate} onChange={(v) => set({ openingDate: v })} placeholder="December 2026"
-              help={ph(s.openingDate, 'Shown at the top of the home page and as step 3 of the opening timeline. While empty they say "Opening soon".')} />
-            {isAdmin ? null : <p className="help">When the practice opens, GYA switches the website from waitlist to booking for you.</p>}
+              help={ph(s.openingDate, 'The words shown at the top of the home page and in the opening timeline, for example 16 December 2026. While empty they say "Opening soon".')} />
+            <p className="help">{opening.preOpening
+              ? `The website shows its opening-soon wording now${opening.day && opening.mode === 'auto' ? ` and switches to its open-practice wording by itself on ${longDay(opening.day)}` : ''}.`
+              : 'The website shows its open-practice wording.'} GYA looks after this (Site Settings, GYA tab).</p>
           </Panel>
 
           <Panel id="social" title="Social links and booking">
@@ -177,12 +185,28 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
       ) : (
         <>
           <Panel id="mode" title="Opening mode">
-            <Toggle label="Opening soon (waitlist) mode" checked={s.preOpening} onChange={(v) => set({ preOpening: v })}
-              help="On: every booking button says Join the waitlist and goes to the waitlist form. Off: they switch back to Book an appointment and the contact page. Switch off on opening day, then Publish website." />
+            <Notice tone={opening.preOpening ? 'info' : 'good'} icon={Icon.info()}>
+              <p><b>In force now: {opening.preOpening ? 'Opening soon' : 'Open'}.</b> {opening.reason}.</p>
+            </Notice>
+            <div className="grid-2" style={{ gap: 14 }}>
+              <div className="field">
+                <label htmlFor="openingMode">Opening mode</label>
+                <select id="openingMode" className="select" value={s.openingMode || 'auto'} onChange={(e) => set({ openingMode: e.target.value })}>
+                  <option value="auto">Automatic, by the opening day</option>
+                  <option value="soon">Opening soon (set by hand)</option>
+                  <option value="open">Open (set by hand)</option>
+                </select>
+                <div className="help">Automatic: opening-soon wording until the opening day, open-practice wording from that day (Melbourne time). A daily check asks for a fresh build on the day, so nobody has to publish at midnight. The two set-by-hand choices win over the date either way.</div>
+              </div>
+              <TextInput id="openingDay" type="date" label="Opening day" value={s.openingDay} onChange={(v) => set({ openingDay: v })}
+                help={s.openingDay ? `${longDay(s.openingDay)}. Keep the opening date words on the Practice details tab in step.` : 'Empty: Automatic falls back to the old switch below.'} />
+            </div>
+            <Toggle label="Opening soon, when there is no opening day" checked={s.preOpening} onChange={(v) => set({ preOpening: v })}
+              help="The switch from before v1.5.0. Only used while Opening mode is Automatic and the opening day is empty. There is no waitlist any more: booking buttons open the booking portal in either mode." />
             <Toggle label="Online booking buttons" checked={s.onlineBooking} onChange={(v) => set({ onlineBooking: v })}
               help={s.bookingUrl.trim()
-                ? 'On: every booking button reads Book an appointment (or its own Book wording) and opens the booking link in a new tab, whether or not Opening soon mode is on. The waitlist form stays on the home page. Off: the buttons follow Opening soon mode. Then Publish website.'
-                : 'There is no booking link yet (Practice details tab), so the buttons follow Opening soon mode whatever this says.'} />
+                ? 'On: every booking button opens the booking link in a new tab ("Book now" in the header and mobile menu, its own Book wording in the page), in either opening mode. Off: the same buttons go to the contact page. Then Publish website.'
+                : 'There is no booking link yet (Practice details tab), so the booking buttons go to the contact page whatever this says.'} />
             <Toggle label="Email address is working" checked={s.emailActive} onChange={(v) => set({ emailActive: v })}
               help={`Off: ${s.publicEmail.trim() || 'the email address'} is hidden everywhere on the website and form emails go to meg@lavastreetdental.com.au and rowayne@gyaclients.com instead. Form emails follow this switch as soon as it is saved; the pages change on Publish website. Switch on when the practice confirms the inbox receives mail.`} />
             <Lines id="hoursSchema" label="Opening hours for Google" value={s.hoursSchema} onChange={(v) => set({ hoursSchema: v })} placeholder="Mo,Tu,We,Fr 08:30-17:30"
@@ -191,7 +215,7 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
             <TextInput id="siteUrl" label="Website address" value={s.siteUrl} onChange={(v) => set({ siteUrl: v })}
               help="The live domain, used for canonical tags, share links and the sitemap. No slash at the end." />
           </Panel>
-          <Panel id="forms" title="Form recipients" intro="Waitlist sign-ups and contact enquiries are emailed to these addresses (SMTP2GO). FORM_TO in Vercel, if set, wins over this list. Empty uses info@lavastreetdental.com.au and rowayne@gyaclients.com. Every one is also copied to brett@generateyouraudience.com (FORM_CC in Vercel changes that). While Email address is working is off (Opening mode, above), all of this is set aside: form emails go to meg@lavastreetdental.com.au and rowayne@gyaclients.com, never to the address that is switched off.">
+          <Panel id="forms" title="Form recipients" intro="Contact enquiries are emailed to these addresses (SMTP2GO). FORM_TO in Vercel, if set, wins over this list. Empty uses info@lavastreetdental.com.au and rowayne@gyaclients.com. Every one is also copied to brett@generateyouraudience.com (FORM_CC in Vercel changes that). While Email address is working is off (Opening mode, above), all of this is set aside: form emails go to meg@lavastreetdental.com.au and rowayne@gyaclients.com, never to the address that is switched off.">
             <Lines id="formRecipients" label="Send form emails to" value={s.formRecipients} onChange={(v) => set({ formRecipients: v })} placeholder="info@lavastreetdental.com.au" help="Add the practice's SmileOx intake address here once it is known." />
           </Panel>
           <Panel id="tracking" title="Tracking">
@@ -218,11 +242,12 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
               ))}
             </div>
           </Panel>
-          <Panel id="features" title="Switched off for now">
+          <Panel id="features" title="Blog and gallery">
+            <Toggle label="Blog Posts in the dashboard" checked={s.features.blog} onChange={(v) => set({ features: { ...s.features, blog: v } })}
+              help="v1.5.0. On: Blog Posts is in the menu for the practice and GYA. The website's Blog page and its links appear with the first published post, whatever this says." />
             <Notice tone="info" icon={Icon.info()}>
-              <p><b>Blog posts</b> and <b>Before &amp; After</b> stay off: the site has no approved blog or gallery design yet, and clinical photos need the practice&apos;s patient consent process confirmed first. GYA builds them before they are switched on.</p>
+              <p><b>Before &amp; After</b> stays off: clinical photos need an approved design and the practice&apos;s patient consent process confirmed first.</p>
             </Notice>
-            <p className="help">Blog: {s.features.blog ? 'on' : 'off'}. Before &amp; After: {s.features.beforeAfter ? 'on' : 'off'}.</p>
           </Panel>
         </>
       )}

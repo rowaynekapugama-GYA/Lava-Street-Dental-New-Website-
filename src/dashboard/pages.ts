@@ -75,7 +75,8 @@ export function linkedAnchors(page: Page): Set<string> {
   const out = new Set<string>()
   const header = page.head.slice(page.head.indexOf('<header'))
   for (const m of header.matchAll(/href="[^"]*?#([\w-]+)/g)) out.add(m[1])
-  if (page.path === '/') out.add('waitlist') // every "Join the waitlist" button on the site lands here
+  out.delete('waitlist') // v1.5.0: the waitlist form is gone; booking buttons open the booking portal instead
+  out.delete('book')
   out.delete('main')
   return out
 }

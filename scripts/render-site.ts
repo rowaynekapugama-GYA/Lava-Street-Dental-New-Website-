@@ -7,14 +7,17 @@
  *     no canonical, no structured data, an empty sitemap and a crawlable robots.txt (see README, "Search
  *     engines"). src/proxy.ts serves them whenever the address is not the live domain.
  *   src/generated/site-routes.json (the addresses and redirects src/proxy.ts serves, and the live host)
+ *   the blog (v1.5.0): /blog/ and one page per published post, from content/posts.json (src/lib/blog.ts)
  *
  * Then checks every page the way the v1.2.2 build did. Problems that would break the site stop the build
  * (the live site then stays as it was). Things the practice can cause by typing (a duplicate page title, a
  * link to a page that does not exist) are reported as warnings so a publish still goes through.
  *
  * `npm run render -- <folder>` writes to another folder instead (the parity check uses it).
- * LSD_QA_SETTINGS='{"onlineBooking":false}' puts those values over Site Settings for that one run. It is for
- * the checks only (qa:parity, qa:switches) and is refused when writing the real site into public/.
+ * LSD_QA_SETTINGS='{"onlineBooking":false}' puts those values over Site Settings for that one run, and
+ * LSD_QA_TODAY=2026-12-16 renders the site as it will be on that day (the opening-day switch, v1.5.0). Both are
+ * for the checks only (qa:parity, qa:switches) and are refused when writing the real site into public/.
+ * LSD_QA_POSTS=<folder> reads posts.json from that folder instead of content/ (qa:blog only, refused the same way).
  */
 import './load-env'
 import fs from 'node:fs'
@@ -22,6 +25,8 @@ import path from 'node:path'
 import { getChrome, getPages, getRedirects, getSeoDefaults } from '../src/lib/content'
 import { getSettings } from '../src/lib/site'
 import { bookingLink, gscVerificationOf, gtmIdOf, publicEmail, siteOrigin, stripTracking, urlFor } from '../src/lib/staticSite'
+import { isIsoDay, openingState } from '../src/lib/opening'
+import { addBlogLinks, blogPages, getPosts, isBlogFile } from '../src/lib/blog'
 import { renderPageHtml } from '../src/dashboard/render'
 
 const root = process.cwd()
@@ -29,14 +34,22 @@ const out = path.resolve(process.argv[2] || path.join(root, 'public'))
 const manifestPath = path.join(out, '.generated.json')
 
 const qaSettings = String(process.env.LSD_QA_SETTINGS || '').trim()
-if (qaSettings && out === path.join(root, 'public')) {
-  console.error('\nBUILD FAILED: LSD_QA_SETTINGS is for the checks only and cannot be used to build the real site. Remove it.')
+const qaToday = String(process.env.LSD_QA_TODAY || '').trim()
+const qaPosts = String(process.env.LSD_QA_POSTS || '').trim()
+if ((qaSettings || qaToday || qaPosts) && out === path.join(root, 'public')) {
+  console.error('\nBUILD FAILED: LSD_QA_SETTINGS, LSD_QA_TODAY and LSD_QA_POSTS are for the checks only and cannot be used to build the real site. Remove them.')
   process.exit(1)
 }
+if (qaToday && !isIsoDay(qaToday)) { console.error(`LSD_QA_TODAY must be a date like 2026-12-16 (got "${qaToday}")`); process.exit(1) }
 const settings = qaSettings ? { ...getSettings(), ...(JSON.parse(qaSettings) as object) } : getSettings()
+// opening soon or open (v1.5.0): from Opening mode and the opening day, counted in Melbourne time
+const opening = openingState(settings, qaToday || undefined)
 const seo = getSeoDefaults()
 const chrome = getChrome()
-const pages = getPages()
+const sitePages = getPages()
+// the blog (v1.5.0): published posts only, newest first
+const posts = qaPosts ? getPosts(qaPosts) : getPosts()
+const pages = [...sitePages, ...blogPages(posts, sitePages, settings)]
 const errors: string[] = []
 const warnings: string[] = []
 const notices: string[] = []
@@ -50,7 +63,11 @@ const files = new Map<string, string>()
 for (const page of pages) {
   // "Hide the whole website from search engines" (SEO, GYA) puts noindex on every page
   const p = seo.noindexSite ? { ...page, meta: { ...page.meta, noindex: true } } : page
-  files.set(page.file, renderPageHtml(p, { chrome, settings, errors }))
+  let html = renderPageHtml(p, { chrome, settings, errors, today: opening.today })
+  // Blog in the menu and footer once there is a published post; posts are articles to Open Graph
+  if (posts.length) html = addBlogLinks(html, page.file)
+  if (/^blog\/(?!page\/)[^/]+\/index\.html$/.test(page.file)) html = html.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">')
+  files.set(page.file, html)
 }
 
 const indexed = pages
@@ -58,8 +75,13 @@ const indexed = pages
   .map((p) => p.file)
   .sort((x, y) => (x === 'index.html' ? -1 : y === 'index.html' ? 1 : x.localeCompare(y)))
 const today = new Date().toISOString().slice(0, 10)
+// lastmod: a post's last change for its page, the newest post's for the blog listing, the build date for the rest
+const changed = (p: { updated: string; date: string }) => [p.updated, p.date].filter(Boolean).sort().pop() as string
+const lastmod = new Map<string, string>(posts.map((p) => [`blog/${p.slug}/index.html`, changed(p)]))
+const newest = posts.map(changed).sort().pop()
+const modOf = (rel: string) => lastmod.get(rel) ?? (isBlogFile(rel) && newest ? newest : today)
 files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`
-  + (seo.noindexSite ? '' : indexed.map((rel) => `  <url><loc>${urlFor(settings, rel)}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n')
+  + (seo.noindexSite ? '' : indexed.map((rel) => `  <url><loc>${urlFor(settings, rel)}</loc><lastmod>${modOf(rel)}</lastmod></url>`).join('\n') + '\n')
   + `</urlset>\n`)
 // Never "Disallow: /": a page Google cannot crawl keeps its old listing, because Google never sees its noindex.
 const CRAWL_NOTE = '# Crawling stays allowed on purpose. Pages that must not be in Google say so with a\n'
@@ -168,6 +190,7 @@ let bookingButtonCount = 0
 // Email address switched off (v1.4.0): it must not be anywhere on the site. Wording typed into a page in the
 // dashboard is the practice's to fix, so that is a warning; an empty or broken mailto link is ours.
 const hiddenEmail = publicEmail(settings) ? '' : String(settings.emails?.public || '').trim()
+const visibleText = (h: string) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ')
 for (const page of pages) {
   const s = files.get(page.file)!
   const buttons = s.match(/<a [^>]*\bdata-book\b[^>]*>/g) || []
@@ -175,11 +198,27 @@ for (const page of pages) {
   for (const b of buttons) {
     if (!portal || !b.includes(`href="${portal.replace(/&/g, '&amp;')}"`) || !b.includes('target="_blank"') || !b.includes('rel="noopener"')) errors.push(`${page.file}: booking button is not a new-tab link to the booking portal: ${b.slice(0, 120)}`)
   }
-  if (portal && /<a [^>]*class="btn[^>]*href="[^"]*#waitlist"[^>]*>\s*(Join the waitlist|Book)/.test(s.replace(/<a class="btn btn-cream"[^>]*>[^<]*<\/a>/g, ''))) errors.push(`${page.file}: a booking button still goes to the waitlist form while online booking is on`)
+  // v1.5.0: the waitlist is gone. No link may still go to the old form, and the form itself must not be there.
+  if (/\shref="[^"]*#waitlist"/.test(s) || /\sid="(?:waitlist|heroForm)"/.test(s)) errors.push(`${page.file}: still has a link to the waitlist form, or the form itself`)
+  if (page.file !== 'privacy-policy/index.html' && /waitlist|expression of interest|founding patients/i.test(visibleText(s))) warnings.push(`${page.file}: still mentions the waitlist (edit that wording in the dashboard)`)
+  const header = s.slice(0, s.indexOf('<main'))
+  const headerButtons = [...header.matchAll(/<a class="btn btn-primary"[^>]*>([^<]*)<\/a>/g)].map((m) => m[1])
+  if (headerButtons.some((w) => w !== 'Book now')) errors.push(`${page.file}: the header and mobile menu booking buttons should read "Book now", not "${headerButtons.join('", "')}"`)
   if (hiddenEmail && s.toLowerCase().includes(hiddenEmail.toLowerCase())) warnings.push(`${page.file}: still shows ${hiddenEmail}, which is switched off in Site Settings (edit that wording in the dashboard)`)
   if (/href="mailto:"/.test(s) || /<a\b[^>]*href="mailto:[^"]*"[^>]*>\s*<\/a>/.test(s)) errors.push(`${page.file}: an email link with no address`)
 }
 if (portal && !bookingButtonCount) errors.push('Online booking is on but no page has a booking button')
+// the blog (v1.5.0): its links show only with a published post, and an empty blog stays out of search
+const blogLinks = [...files].filter(([f, h]) => f.endsWith('.html') && !f.startsWith(`${DEMO}/`) && /<a [^>]*href="[^"]*blog\/(?:index\.html)?"[^>]*>Blog<\/a>/.test(h)).length
+if (!posts.length && blogLinks) errors.push(`there are no published posts, but ${blogLinks} pages link to the blog`)
+if (posts.length && blogLinks !== pages.length) errors.push(`with published posts every page should link to the blog; ${blogLinks} of ${pages.length} do`)
+if (!posts.length && !/noindex/.test(files.get('blog/index.html') || '')) errors.push('blog/index.html: with no posts it must be noindex')
+for (const p of posts) {
+  const h = files.get(`blog/${p.slug}/index.html`) || ''
+  if (!/"@type":"BlogPosting"/.test(h)) errors.push(`blog/${p.slug}/: no BlogPosting structured data`)
+  const image = /"image":\["([^"]+)"\]/.exec(h)?.[1] ?? ''
+  if (!/^https:\/\//.test(image)) errors.push(`blog/${p.slug}/: the structured data image is not an absolute address (${image})`)
+}
 for (const [t, list] of titles) if (list.length > 1) warnings.push(`duplicate <title> "${t}" on ${list.join(', ')}`)
 for (const [d, list] of descs) if (list.length > 1) warnings.push(`duplicate meta description on ${list.join(', ')}`)
 for (const p of [settings.shareImage.path, settings.logo]) {
@@ -207,15 +246,19 @@ if (out === path.join(root, 'public')) {
   // the only addresses search engines may index: the live domain from Site Settings, and its www form
   const liveHost = new URL(origin).host.toLowerCase().replace(/^www\./, '')
   const indexHosts = [liveHost, `www.${liveHost}`]
-  fs.writeFileSync(path.join(root, 'src', 'generated', 'site-routes.json'), JSON.stringify({ routes, redirects: getRedirects(), indexHosts }, null, 1) + '\n')
+  // built: the opening mode this build used, which the daily opening-day check compares with today's (v1.5.0)
+  const built = { preOpening: opening.preOpening, day: opening.day, mode: opening.mode }
+  fs.writeFileSync(path.join(root, 'src', 'generated', 'site-routes.json'), JSON.stringify({ routes, redirects: getRedirects(), indexHosts, built }, null, 1) + '\n')
 }
 
 console.log(`render: ${pages.length} pages for ${origin} into ${path.relative(root, out) || '.'}`)
 console.log(`Phone: ${phone || '(empty, phone links hidden)'}   Email: ${settings.emails?.public || '(empty)'}   Hours: ${settings.hours?.length ? settings.hours.join('; ') : '(empty, hidden)'}`)
 console.log(`sitemap.xml: ${seo.noindexSite ? 0 : indexed.length} URLs   robots.txt: ${seo.noindexSite ? 'site hidden from search engines' : 'indexing allowed'}   indexable only on ${new URL(origin).host}`)
 console.log(`demo and preview addresses: ${pages.length} noindex copies in ${DEMO}/, empty sitemap, crawlable robots.txt, no tracking`)
-console.log(`Online booking: ${portal ? `on, ${bookingButtonCount} buttons open ${portal} in a new tab` : `off, booking buttons follow opening-soon mode (${settings.preOpening ? 'Join the waitlist' : 'the contact page'})`}`)
+console.log(`Opening mode: ${opening.preOpening ? 'opening soon' : 'open'} (${opening.reason}; today in Melbourne is ${opening.today}${qaToday ? ', set by LSD_QA_TODAY for the checks' : ''})`)
+console.log(`Online booking: ${portal ? `on, ${bookingButtonCount} buttons open ${portal} in a new tab` : 'off, booking buttons go to the contact page'}`)
 console.log(`Email address: ${hiddenEmail ? `${hiddenEmail} is switched off and hidden on every page` : publicEmail(settings) ? `${publicEmail(settings)} shown` : 'none set'}`)
+console.log(`Blog: ${posts.length ? `${posts.length} published post(s) on ${Math.ceil(posts.length / 9)} listing page(s), linked from the menu and footer` : 'no published posts: /blog/ shows an empty-state line, is noindex and out of the sitemap, and its links are hidden'}`)
 console.log(`Search Console verification: ${gsc ? `on all ${pages.length} pages of ${new URL(origin).host}` : 'off (none in Site Settings)'}`)
 console.log(`Google Tag Manager: ${gtm ? `${gtm} on all ${pages.length} pages of ${new URL(origin).host}` : 'off (no container ID in Site Settings)'}`)
 if (notices.length) {

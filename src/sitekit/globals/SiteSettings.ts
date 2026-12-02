@@ -41,6 +41,20 @@ export const SiteSettings: GlobalConfig = {
     // GYA only
     { name: 'siteUrl', type: 'text', label: 'Website address', access: gya },
     { name: 'preOpening', type: 'checkbox', label: 'Opening soon mode', access: gya },
+    // v1.5.0: the opening day and which mode is in force (src/lib/opening.ts). No defaults on purpose: until saved,
+    // the columns are empty and site.config.mjs decides (the build fills the opening day in while it is blank).
+    {
+      name: 'openingDay', type: 'text', label: 'Opening day', access: gya,
+      validate: (v: unknown) => !v || (/^\d{4}-\d{2}-\d{2}$/.test(String(v).trim()) && !Number.isNaN(Date.parse(String(v)))) || 'Use a date like 2026-12-16.',
+    },
+    {
+      name: 'openingMode', type: 'select', label: 'Opening mode', access: gya,
+      options: [
+        { label: 'Automatic, by the opening day', value: 'auto' },
+        { label: 'Opening soon', value: 'soon' },
+        { label: 'Open', value: 'open' },
+      ],
+    },
     // v1.4.0. No default on purpose: until GYA saves a choice the column is empty and site.config.mjs decides.
     { name: 'onlineBooking', type: 'checkbox', label: 'Online booking buttons', access: gya },
     { name: 'emailActive', type: 'checkbox', label: 'Email address is working', access: gya },
