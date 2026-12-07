@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-07: team photos, info@ as the contact address (v1.5.1)
+
+From Dr Meg's email "Photos for website" (7 Dec 2026).
+- **Team photos.** Dr Meg's new portrait (green scrubs) on the home page, Meet the Team and her own page; Jaimee's
+  and Dilla's photos in place of the initials placeholders on Our Support Team. Cropped to the 4:5 card shape
+  (Dr Meg 1000 x 1250, Jaimee and Dilla 800 x 1000, WebP), location and camera data removed, people not
+  edited. Dilla's crop leaves out the light switch. Alt text unchanged (already name and role).
+  A content fix (`src/sitekit/fixes/v151.ts`) sets each photo in the dashboard only where the old photo or
+  placeholder still shows, removes the photographer's TODO notes from those cards, adds the photos to the Media
+  Library with their descriptions, and logs one line per person. Mirrored in `tools/v122`.
+- **info@lavastreetdental.com.au as the contact address.** `emailActive` is on: the address shows in the
+  footer, on the contact page, in the privacy contact and in the structured data, and form notifications go to
+  it again (`FORM_TO`, then Site Settings > Form recipients, then info@ and rowayne@). Switched on once in the
+  dashboard by a content fix.
+- No new migration. `qa:switches` now treats email on as the live state.
+
 ## 2026-12-02: online booking instead of the waitlist, opening day, blog (v1.5.0)
 
 From our team on 2 Dec 2026. The practice opens on Wednesday 16 December 2026. Design, components, palette and

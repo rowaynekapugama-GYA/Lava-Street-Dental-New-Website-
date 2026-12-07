@@ -129,10 +129,10 @@ for (const soon of [true, false]) for (const onlineBooking of [true, false]) {
 
 // ---------------------------------------------------------------- 2. the opening day
 
-console.log(`opening day ${DAY}, Opening mode "auto" (online booking on, email off, as live)`)
-const live = { onlineBooking: true, emailActive: false }
-const soonLive = out.get(key({ soon: true, onlineBooking: true, emailActive: false }))
-const openLive = out.get(key({ soon: false, onlineBooking: true, emailActive: false }))
+console.log(`opening day ${DAY}, Opening mode "auto" (online booking on, email on, as live from v1.5.1)`)
+const live = { onlineBooking: true, emailActive: true }
+const soonLive = out.get(key({ soon: true, onlineBooking: true, emailActive: true }))
+const openLive = out.get(key({ soon: false, onlineBooking: true, emailActive: true }))
 const same = (a: Map<string, string> | null | undefined, b: Map<string, string> | null | undefined) => !!a && !!b && differs(a, b, (h) => h).length === 0
 const cases: [string, Record<string, unknown>, string, 'soon' | 'open'][] = [
   ['auto, 15 December', { ...live, openingMode: 'auto' }, '2026-12-15', 'soon'],

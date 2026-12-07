@@ -1,7 +1,7 @@
 # Lava Street Dental website
 
 Live site: https://lavastreetdental.com.au. Repository:
-`rowaynekapugama-GYA/Lava-Street-Dental-New-Website-`. Version 1.5.0 (see CHANGELOG.md).
+`rowaynekapugama-GYA/Lava-Street-Dental-New-Website-`. Version 1.5.1 (see CHANGELOG.md).
 
 Since v1.3.0 the site has the **GYA website dashboard** at `/admin`, where Dr Meg and the front
 desk change wording and photos, fill in practice details, write blog posts, follow up contact enquiries
@@ -127,7 +127,9 @@ once in the dashboard (it was the agreed default); it never switches it on again
 
 Added in v1.4.0 because info@lavastreetdental.com.au was not receiving mail (the domain and Microsoft 365
 were being moved away from GoDaddy). Site Settings > GYA > Opening mode > **Email address is working**
-(default `emailActive` in `site.config.mjs`, shipped **off**).
+(default `emailActive` in `site.config.mjs`, shipped **off** in v1.4.0 and **on** from v1.5.1: on 7 Dec 2026 Dr Meg
+asked for info@lavastreetdental.com.au to be the contact address. The v1.5.1 build switched it on once in the
+dashboard; switched off there again, it stays off).
 
 **Off:**
 - The address and its mailto links are hidden on every page, by the same rule as an empty phone number:
@@ -152,23 +154,29 @@ enquiry (form emails follow the switch as soon as it is saved), then Publish web
 
 ## Team photos (headshots)
 
-Jaimee and Dilla show initials placeholders until their headshots arrive. **They are not dentists, so
-their photos go on the website only once Dr Meg has sent them for the website.** No stock or stand-in
-photos. Each photo is replaced in the dashboard, with no release:
+Since v1.5.1 the team photos Dr Meg sent on 7 Dec 2026 ("Photos for website") are on the site: Dr Meg
+(`assets/images/team/dr-meg-takiguchi.webp`: home page, Meet the Team, her own page), Jaimee and Dilla
+(`team/jaimee-griffiths-photo.webp`, `team/dilla-shauqy-photo.webp`: Our Support Team). They are cropped to 4:5
+from the originals, nothing else is changed, and their location and camera data is removed. The build put them
+in the dashboard only where the old photo or the initials placeholder still showed, and added each one to the
+Media Library with its description. The earlier files stay in the repository, unused.
+
+**Jaimee and Dilla are not dentists, so their photos go on the website only when Dr Meg sends them for the
+website** (as she did on 7 Dec 2026). No stock or stand-in photos. To change a photo later, with no release:
 
 1. Prepare the photo: portrait, 4:5 (for example 800 x 1000 or 1200 x 1500 pixels), JPG or PNG, face
    in the upper middle. Any shape works, since the frame crops to 4:5, but 4:5 avoids surprises.
-2. Dashboard > Pages > **Our Support Team**. Click the photo (or Replace under "Photos on this page"),
-   Upload, and choose the file.
-3. Photo description: `Jaimee Griffiths, Practice Manager at Lava Street Dental` or
-   `Dilla Shauqy, Senior Dental Assistant at Lava Street Dental` (they are already filled in; keep them).
+2. Dashboard > Pages > **Our Support Team** (or the page the person is on). Click the photo, Upload, and
+   choose the file. Or, for a photo used on several pages (Dr Meg's), Media Library > the photo > Upload a
+   replacement, which changes it everywhere.
+3. Photo description: `Jaimee Griffiths, Practice Manager at Lava Street Dental`,
+   `Dilla Shauqy, Senior Dental Assistant at Lava Street Dental` or
+   `Dr Meg Takiguchi, principal dentist at Lava Street Dental, Warrnambool` (already filled in; keep them).
 4. Focal point: click the face, so it stays in view in the 4:5 frame.
 5. Save changes, then Publish website.
 
-Dr Meg's own portrait (`assets/images/dr-meg.webp`, on her page, the Meet the Team card and the home
-page) is replaced the same way, or everywhere at once from Media Library > the photo > Upload a
-replacement. The striped "IMAGE: Support team portrait" box on Meet the Team is hidden (v1.4.0); it
-needs a release to become a photo.
+The striped "IMAGE: Support team portrait" box on Meet the Team is hidden (v1.4.0); it needs a release to
+become a photo.
 
 ## If the domain or its DNS moves (GoDaddy, Microsoft 365)
 
@@ -348,9 +356,9 @@ DATABASE_URL=<empty test database> npx tsx scripts/qa-roundtrip.ts   seed, pull,
 - [ ] Search Console: verify the property with the HTML tag (on the live site from v1.4.1), then submit `https://lavastreetdental.com.au/sitemap.xml`
 - [ ] Privacy Policy updated for Google Tag Manager, Google Analytics and Google Ads (wording sent to the client with v1.3.4; it still says the site has no analytics or advertising tracking)
 - [ ] Google Ads team: tags and conversions built in GTM-ML7789N3, and no GA4 counted twice (GA4 added and verified by 1 Dec 2026: keep Site Settings > Tracking > GA4 blank if it runs through the container)
-- [ ] info@lavastreetdental.com.au: when Dr Meg confirms it receives mail, switch on Email address is working (Site Settings, GYA), send a test enquiry, Publish website
+- [x] info@lavastreetdental.com.au: on from v1.5.1 (Dr Meg, 7 Dec 2026). Send a test enquiry after the deploy, and if `FORM_TO` is set in Vercel, make sure it holds info@lavastreetdental.com.au (it wins over Site Settings)
 - [ ] Before the domain or Microsoft 365 moves from GoDaddy: pass on the DNS records in "If the domain or its DNS moves"
-- [ ] Headshots for Jaimee and Dilla: add in the dashboard once Dr Meg sends them for the website (they are not dentists; "Team photos" above)
+- [x] Team photos for Dr Meg, Jaimee and Dilla (v1.5.1). Dilla's is a phone photo against a plain wall; a studio photo with the same backdrop as the other two would make the set match
 - [ ] Dr Meg to confirm: the portal is ready to take bookings; Jaimee's title (Practice Manager on the site, dental assistant in her new bio); "both worked with Dr Meg before" for Jaimee; whether her own bio changes
 - [ ] Next.js 16.4.4 has moderate security advisories fixed in 16.4.6 (none in features this site uses); upgrade in its own small release
 - [ ] Desktop header from 860px: the menu button (three lines) still shows next to Book now (the `.burger` rule in mobile fix 5); fix in its own small release

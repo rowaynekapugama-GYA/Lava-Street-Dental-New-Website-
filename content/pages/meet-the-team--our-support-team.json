@@ -68,14 +68,14 @@
     "class": "band"
    },
    "before": "\n",
-   "template": "<div class=\"wrap flow\"><div class=\"team-grid\">{{[L1]}}<div class=\"team-card rise\"><!-- TODO: replace placeholder with professional headshot (Nov 2026). Overwrite assets/images/team/jaimee-griffiths.webp with the photo, cropped 4:5 at 800x1000, same file name. No markup change needed. --><div class=\"photo\"><img src=\"{{f1}}\" alt=\"{{f2}}\" width=\"800\" height=\"1000\" loading=\"lazy\"></div><h3>{{f3}}</h3><p class=\"role\">{{f4}}</p><p>{{f5}}</p><p>{{f12}}</p></div>{{[/L1]}}{{[L1]}}<div class=\"team-card rise\"><!-- TODO: replace placeholder with professional headshot. Overwrite assets/images/team/dilla-shauqy.webp with the photo, cropped 4:5 at 800x1000, same file name. No markup change needed. --><div class=\"photo\"><img src=\"{{f6}}\" alt=\"{{f7}}\" width=\"800\" height=\"1000\" loading=\"lazy\"></div><h3>{{f8}}</h3><p>{{f9}}</p><p>{{f13}}</p><p>{{f14}}</p></div>{{[/L1]}}</div><h3 class=\"d3 sec-h3\">{{f10}}</h3><p>{{f11}}</p></div>",
+   "template": "<div class=\"wrap flow\"><div class=\"team-grid\">{{[L1]}}<div class=\"team-card rise\"><div class=\"photo\"><img src=\"{{f1}}\" alt=\"{{f2}}\" width=\"800\" height=\"1000\" loading=\"lazy\"></div><h3>{{f3}}</h3><p class=\"role\">{{f4}}</p><p>{{f5}}</p><p>{{f12}}</p></div>{{[/L1]}}{{[L1]}}<div class=\"team-card rise\"><div class=\"photo\"><img src=\"{{f6}}\" alt=\"{{f7}}\" width=\"800\" height=\"1000\" loading=\"lazy\"></div><h3>{{f8}}</h3><p>{{f9}}</p><p>{{f13}}</p><p>{{f14}}</p></div>{{[/L1]}}</div><h3 class=\"d3 sec-h3\">{{f10}}</h3><p>{{f11}}</p></div>",
    "fields": [
     {
      "id": "f1",
      "label": "Photo",
      "type": "image",
-     "value": "../../assets/images/team/jaimee-griffiths.webp",
-     "original": "../../assets/images/team/jaimee-griffiths.webp",
+     "value": "../../assets/images/team/jaimee-griffiths-photo.webp",
+     "original": "../../assets/images/team/jaimee-griffiths-photo.webp",
      "width": "800",
      "height": "1000"
     },
@@ -107,8 +107,8 @@
      "id": "f6",
      "label": "Photo",
      "type": "image",
-     "value": "../../assets/images/team/dilla-shauqy.webp",
-     "original": "../../assets/images/team/dilla-shauqy.webp",
+     "value": "../../assets/images/team/dilla-shauqy-photo.webp",
+     "original": "../../assets/images/team/dilla-shauqy-photo.webp",
      "width": "800",
      "height": "1000"
     },

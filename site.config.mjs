@@ -37,9 +37,11 @@ export default {
   // same rule as an empty phone number), it is left out of the JSON-LD, and form
   // emails go to Dr Meg's address and GYA instead of it.
   // true: everything shows and sends as before, with no page edits.
-  // 23 Nov 2026: the inbox is not active yet (domain and Microsoft 365 are being
-  // moved from GoDaddy). Switch on in the dashboard when Meg confirms it works.
-  emailActive: false,
+  // 23 Nov 2026: the inbox was not active yet (domain and Microsoft 365 were being
+  // moved from GoDaddy). 7 Dec 2026: Dr Meg asked for info@ to be the contact
+  // address ("Photos for website"), so it is on (v1.5.1). The build switches it on
+  // once in the dashboard too (scripts/content-fixes.ts); off again there stays off.
+  emailActive: true,
 
   address: {
     // Full street line once confirmed, for example "12 Lava Street".

@@ -18,6 +18,9 @@
  *     wording and the header and mobile menu button reads "Book now", in both modes;
  *   - opening mode: compared twice, opening soon and open (Opening mode set by hand, so the date never matters).
  *
+ * v1.5.1 planned difference: the reference templates carry the team photos Dr Meg sent on 7 Dec 2026 (the same
+ * swap as src/sitekit/fixes/v151.ts, and the photographer's TODO notes on those cards removed).
+ *
  * Only the <lastmod> dates in sitemap.xml may differ (they are the build date), and Google Tag Manager (v1.3.4,
  * not in v1.2.2) is taken out of this release's pages before comparing. render-site.ts checks it is on
  * every live page exactly once.
@@ -82,6 +85,6 @@ for (const preOpening of [true, false]) {
     }
   }
 }
-console.log(`qa:parity: ${total - bad} of ${total} files identical to the v1.2.2 build (opening soon and open), with the v1.5.0 planned differences`)
+console.log(`qa:parity: ${total - bad} of ${total} files identical to the v1.2.2 build (opening soon and open), with the v1.5.0 and v1.5.1 planned differences`)
 fs.rmSync(tmp, { recursive: true, force: true })
 process.exit(bad ? 1 : 0)

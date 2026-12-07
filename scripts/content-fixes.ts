@@ -15,6 +15,10 @@ import { settingsFileFromGlobal } from '../src/sitekit/sync'
 import type { Part } from '../src/lib/parts'
 import { isIsoDay, longDay, openingState } from '../src/lib/opening'
 import { V150, applyV150, type PageModel } from '../src/sitekit/fixes/v150'
+import { TEAM_PHOTOS, applyTeamPhotos } from '../src/sitekit/fixes/v151'
+import { builtInKey } from '../src/sitekit/sync'
+import path from 'node:path'
+import fs from 'node:fs'
 
 type Tracking = { ga4?: string | null; metaPixel?: string | null; gtmId?: string | null; gscVerification?: string | null }
 
@@ -267,6 +271,56 @@ async function countWaitlistSignups(payload: P) {
   console.log(`[content-fixes] Waitlist sign-ups kept in the dashboard (Signups): ${n.totalDocs}`)
 }
 
+// ---------------------------------------------------------------- v1.5.1 (7 Dec 2026): team photos, info@ on
+
+/**
+ * info@lavastreetdental.com.au as the contact address (Dr Meg, 7 Dec 2026). Runs once: if GYA switches it off
+ * again in the dashboard, it stays off.
+ */
+async function applyEmailActiveOn(payload: P) {
+  await onceOnly(payload, 'v151-email-active', async () => {
+    const g = (await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as { emailActive?: boolean | null }
+    if (g?.emailActive === true) return '[content-fixes] Email address is working: already on in Site Settings'
+    await payload.updateGlobal({ slug: 'site-settings', data: { emailActive: true } as never, ...quiet })
+    return `[content-fixes] Email address is working switched on in Site Settings (was ${g?.emailActive === false ? 'off' : 'not yet saved'}): info@lavastreetdental.com.au shows on the website and receives form emails`
+  }, '[content-fixes] Email address is working: the v1.5.1 switch-on has already run, Site Settings left as it is')
+}
+
+/**
+ * The team photos Dr Meg sent (7 Dec 2026), on every page that still shows the photo the site shipped with.
+ * Each photo is also added to the Media Library (with its description) so the practice can find and reuse it.
+ */
+async function applyTeamPhotosFix(payload: P) {
+  const media = await payload.find({ collection: 'media', limit: 2000, depth: 0, pagination: false, overrideAccess: true })
+  const docs = media.docs as unknown as { builtIn?: string | null; replaced?: boolean | null }[]
+  const replaced = new Set(docs.filter((d) => d.builtIn && d.replaced).map((d) => builtInKey(String(d.builtIn))))
+  for (const p of TEAM_PHOTOS) {
+    if (docs.some((d) => d.builtIn && builtInKey(String(d.builtIn)) === p.to)) continue
+    const file = path.join(process.cwd(), 'public', p.to)
+    if (!fs.existsSync(file)) continue
+    try {
+      await payload.create({ collection: 'media', data: { alt: p.alt, builtIn: p.to } as never, filePath: file, ...quiet })
+      console.log(`[content-fixes] Team photos: ${p.who}'s photo added to the Media Library`)
+    } catch (e) {
+      console.log(`[content-fixes] Team photos: ${p.who}'s photo could not be added to the Media Library (${(e as Error).message}); the page still shows it from the website's own files`)
+    }
+  }
+  const found = await payload.find({ collection: 'pages', limit: 500, depth: 0, pagination: false, overrideAccess: true })
+  const seen = new Map<string, string[]>()
+  for (const doc of found.docs as unknown as { id: number | string; pageSlug: string; model?: string | null }[]) {
+    if (!doc.model) continue
+    const model = JSON.parse(doc.model) as PageModel
+    const before = JSON.stringify(model)
+    const results = applyTeamPhotos(doc.pageSlug, model, replaced)
+    if (JSON.stringify(model) !== before) await payload.update({ collection: 'pages', id: doc.id, data: { model: JSON.stringify(model) } as never, ...quiet })
+    for (const r of results) {
+      const line = r.status === 'set' ? `photo set on ${r.slug}` : r.status === 'already' ? `photo already on ${r.slug}` : `NOT CHANGED on ${r.slug} (${r.note})`
+      seen.set(r.who, [...(seen.get(r.who) ?? []), line])
+    }
+  }
+  for (const p of TEAM_PHOTOS) console.log(`[content-fixes] Team photos, ${p.who}: ${(seen.get(p.who) ?? ['no page shows this person\'s photo, nothing to do']).join('; ')}`)
+}
+
 async function main() {
   const payload = await getPayload({ config })
   const status = (await payload.findGlobal({ slug: 'site-status', depth: 0, overrideAccess: true })) as { imported?: boolean }
@@ -277,12 +331,14 @@ async function main() {
   await applyGtmContainer(payload)
   await applySearchConsoleTag(payload)
   await applyOnlineBookingOn(payload)
+  await applyEmailActiveOn(payload)
   await applyBookingLink(payload)
   await applyStaffBios(payload)
   await hideTeamPortraitBox(payload)
   await applyOpeningDay(payload)
   await applyWaitlistRemoval(payload)
   await applyBlogOn(payload)
+  await applyTeamPhotosFix(payload)
   await countWaitlistSignups(payload)
   process.exit(0)
 }
