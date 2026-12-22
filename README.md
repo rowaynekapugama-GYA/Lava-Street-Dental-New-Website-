@@ -57,12 +57,15 @@ the files; the dashboard needs a database (README-CMS.md).
 
 ## Practice details and opening day
 
-Practice details (phone, email, address, hours, opening date, social links) are edited in the
+Practice details (phone, email, address, hours, social links) are edited in the
 dashboard under Site Settings, and fill in everywhere: the header phone, every call button, the
-opening timeline, the footer, the contact page and the Dentist structured data. An empty value hides
+footer, the contact page and the Dentist structured data. An empty value hides
 everything that depends on it. `site.config.mjs` keeps the approved defaults.
 
 ### Opening day (v1.5.0)
+
+**The practice opened on Wednesday 16 December 2026.** Since v1.6.0 the countdown and every opening-soon line are
+off the pages and `preOpening` is off. The rest of this section is how the switch works, for reference.
 
 The practice opens on **Wednesday 16 December 2026**. Pages hold two sets of wording where it matters:
 opening soon (`{{#preOpening}}`) and open (`{{^preOpening}}`). Which one shows is worked out at build time
@@ -92,8 +95,7 @@ opening soon (`{{#preOpening}}`) and open (`{{^preOpening}}`). Which one shows i
   website** in the dashboard (any build on or after that day is built open).
 - What changes on the day: the opening-soon sentences on 10 pages switch to their open wording (listed in
   the v1.5.0 report and checked by `npm run qa:switches`). The home page hero line, the opening timeline
-  and the privacy policy's opening and waitlist lines do not have open wording yet: they are flagged for
-  the client.
+  and the privacy policy's opening and waitlist lines were not behind the switch; v1.6.0 fixed them.
 
 ## Online booking buttons (`onlineBooking`)
 
@@ -279,7 +281,7 @@ numbers or message text). GTM itself has no tags yet; the Google Ads team builds
 
 `link_location` is `header`, `mobile_menu`, `footer`, `sticky_mobile_bar` or `page_body`
 (`data-track-location="..."` on a link or a parent overrides it). Every booking button sends `book_online`
-(106 on the site in v1.5.0, plus each blog post's Book now). The site has no directions links yet. The map on
+(105 on the site since v1.6.0, plus each blog post's Book now). The site has no directions links yet. The map on
 the contact and location pages is an embedded Google map, which cannot report clicks.
 
 Check after a deploy: `bash lava-street-dental-gtm.sh check`, then Google Tag Assistant
@@ -330,9 +332,10 @@ two-second check and five posts per address per 10 minutes.
 ```
 npm run typecheck     TypeScript
 npm run qa:parity     content/ renders byte for byte as the v1.2.2 build, opening soon and open (78 of 78 files), with the
-                      v1.5.0 planned differences applied to the reference (see the top of scripts/qa-parity.ts)
+                      v1.5.0, v1.5.1 and v1.6.0 planned differences applied to the reference (see the top of scripts/qa-parity.ts)
 npm run qa:editor     the editor's preview is the live page plus markers, nothing else
 npm run qa:switches   opening mode, online booking and the email switch in all 8 combinations, plus the opening day
+                      and no opening wording left in the open site (v1.6.0)
                       (15, 16 and 17 December, and the manual setting winning both ways)
 npm run qa:blog       the blog with no posts and with eleven test posts
 npm run qa:access     what Editors can and cannot do in the dashboard
@@ -348,11 +351,11 @@ DATABASE_URL=<empty test database> npx tsx scripts/qa-roundtrip.ts   seed, pull,
 - [ ] Dashboard set up: Neon, Blob, `PAYLOAD_SECRET`, deploy hook, first login, photos imported (README-CMS.md)
 - [ ] Logins for Dr Meg and the front desk (Users, as Editors): names and emails requested from the client with v1.5.0
 - [ ] Have the Privacy Policy checked against the practice management software and professional advice
-- [ ] Editorial placeholders (the Dashboard's "Before opening day" list): wisdom tooth note, the "Compliance note (must appear on page):" label (still showing on Meet the Team). The support team portrait box is hidden since v1.4.0
+- [ ] Editorial placeholders (the Dashboard's "Still to fill in" list): wisdom tooth note, the "Compliance note (must appear on page):" label (still showing on Meet the Team). The support team portrait box is hidden since v1.4.0
 - [ ] Instagram and Facebook links once the accounts exist
-- [x] Opening day: automatic from 16 Dec 2026 (v1.5.0). Needs `CRON_SECRET` in Vercel, or press Publish website on the morning of the 16th
-- [ ] Open-practice wording for the home page hero line ("Opening 16 December 2026"), the opening timeline ("The countdown is on", "Opening soon in Warrnambool", "We are fitting out a space ...") and the home FAQ "What will the practice offer?" / "is being set up" (they do not change by themselves on the 16th)
-- [ ] Privacy Policy: still describes the waitlist ("When you join our waitlist ...") and says "opening on 16 December 2026"; content team to update
+- [x] Opening day: the site turned open on 16 Dec 2026 (v1.5.0)
+- [x] Countdown and opening-soon wording off the site (v1.6.0, Dr Meg 22 Dec 2026)
+- [ ] Privacy Policy: v1.6.0 put the opening and waitlist lines in the past tense. Content team to decide whether the waitlist details still held need the remaining mentions, and to set a new "Last updated" date (it says November 2026)
 - [ ] Search Console: verify the property with the HTML tag (on the live site from v1.4.1), then submit `https://lavastreetdental.com.au/sitemap.xml`
 - [ ] Privacy Policy updated for Google Tag Manager, Google Analytics and Google Ads (wording sent to the client with v1.3.4; it still says the site has no analytics or advertising tracking)
 - [ ] Google Ads team: tags and conversions built in GTM-ML7789N3, and no GA4 counted twice (GA4 added and verified by 1 Dec 2026: keep Site Settings > Tracking > GA4 blank if it runs through the container)

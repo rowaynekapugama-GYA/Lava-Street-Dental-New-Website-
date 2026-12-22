@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-22: the practice is open (v1.6.0)
+
+Practice open: removed the countdown and opening-soon content, switched off pre-opening mode. From Dr Meg's
+email of 22 Dec 2026; the practice opened on Wednesday 16 December 2026. Design, components and palette unchanged.
+- **Home page.** The whole countdown section is gone ("The countdown is on", "Opening soon in Warrnambool.",
+  "Opening day 16 December 2026", "Doors open ...", "We are fitting out a space ...", its Book now button and its
+  phone-only photo). The line over the main heading reads "Warrnambool" (was "Opening 16 December 2026 · Warrnambool").
+  FAQ, on the page and in its structured data: "What does the practice offer?" and "is set up".
+- **Privacy policy.** "opening on 16 December 2026" is gone; the waitlist sentence is in the past tense; "Once we
+  open." is gone.
+- **Five sentences** on Contact, Allansford, Port Fairy and Warrnambool where open mode had brought back older
+  wording now have the approved pre-opening sentence with only its tense changed.
+- **Pre-opening mode is off:** `preOpening: false` in `site.config.mjs`, and once in the dashboard while it is on.
+- One list of edits (`src/sitekit/fixes/v160.ts`), applied to `content/` here and by the build to the
+  dashboard's copy, only where the old wording still stands exactly. Lines changed in the dashboard are left
+  alone and named in the build log. What is replaced is kept with the page in the dashboard (`history` in its
+  model), through later saves; it never reaches the website. Mirrored in `tools/v122`. No new migration.
+- Dashboard: "Before opening day" is now "Still to fill in", without the Opening date item; the Opening date box is
+  gone from Practice details (no page shows it any more); the button note in the page editor no longer mentions the waitlist.
+- Booking buttons: 105 to the portal (106 less the one in the countdown). `qa:switches` now also checks that no
+  opening wording is left on any page.
+
 ## 2026-12-07: team photos, info@ as the contact address (v1.5.1)
 
 From Dr Meg's email "Photos for website" (7 Dec 2026).

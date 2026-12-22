@@ -140,6 +140,8 @@ export function docToPage(doc: PageDoc, maps?: PhotoMaps): Page {
     footer: model.footer,
     tail: model.tail,
     ...(model.faqSchema ? { faqSchema: model.faqSchema } : {}),
+    // kept through every save in the dashboard; pageForFile leaves it out of the files
+    ...(model.history?.length ? { history: model.history } : {}),
   } as Page
 }
 

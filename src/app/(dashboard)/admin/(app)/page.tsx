@@ -70,7 +70,7 @@ export default async function Home() {
 
       {checklist.length ? (
         <div className="panel" id="checklist">
-          <div className="panel-head"><h2>Before opening day</h2><span className="chip warn">{checklist.length} to do</span></div>
+          <div className="panel-head"><h2>Still to fill in</h2><span className="chip warn">{checklist.length} to do</span></div>
           <p className="help" style={{ marginTop: -4 }}>Still showing as a placeholder on the website, or not filled in yet. Each one drops off this list once it is done.</p>
           <ul className="checklist">
             {checklist.map((c, i) => (
@@ -94,7 +94,7 @@ export default async function Home() {
         <h2>Quick actions</h2>
         <div className="quick">
           <Link href={homeId ? `/admin/pages/${homeId}` : '/admin/pages'}>{Icon.pages()}<span>Edit the homepage<small>Wording, photos and sections</small></span></Link>
-          <Link href="/admin/settings">{Icon.settings()}<span>Fill in practice details<small>Address, phone, hours, opening date</small></span></Link>
+          <Link href="/admin/settings">{Icon.settings()}<span>Fill in practice details<small>Address, phone, hours</small></span></Link>
           <Link href="/admin/media">{Icon.media()}<span>Upload photos<small>Add to the Media Library</small></span></Link>
         </div>
       </div>

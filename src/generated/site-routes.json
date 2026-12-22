@@ -115,7 +115,7 @@
   "www.lavastreetdental.com.au"
  ],
  "built": {
-  "preOpening": true,
+  "preOpening": false,
   "day": "2026-12-16",
   "mode": "auto"
  }

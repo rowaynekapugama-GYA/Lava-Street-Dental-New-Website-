@@ -83,20 +83,17 @@ Go to **Team**. Change her photo, name and role, bio and credential tags, then S
 the "Meet Dr Meg" part of the home page. Her own page and the Meet the Team page are linked on the
 right. Only add qualifications and memberships you have confirmed. To add another practitioner, ask GYA.
 
-## Fill in practice details and the opening date
+## Fill in practice details
 
-Go to **Site Settings**. The phone, email, street address, opening hours and opening date are here,
-and they fill in everywhere they appear: the phone at the top, every call button, the opening
-timeline, the footer, the contact page and the details Google reads. A detail left empty is hidden on
+Go to **Site Settings**. The phone, email, street address and opening hours are here,
+and they fill in everywhere they appear: the phone at the top, every call button, the footer, the contact page and the details Google reads. A detail left empty is hidden on
 the website, and the box says "Still showing as a placeholder on the website".
 
 - Opening hours: one line each, exactly as they should read.
-- Opening date: as it should read, for example "16 December 2026".
 - Instagram and Facebook: add the links once the accounts exist.
 
-The Dashboard's **Before opening day** list shows everything still to fill in, with a **Fill in**
-button for each. Items drop off the list as they are done. The website switches to its open-practice
-wording by itself on 16 December 2026; Site Settings says which wording is showing now.
+The Dashboard's **Still to fill in** list shows everything still to fill in, with a **Fill in**
+button for each. Items drop off the list as they are done.
 
 ## Signups: contact enquiries and the old waitlist
 

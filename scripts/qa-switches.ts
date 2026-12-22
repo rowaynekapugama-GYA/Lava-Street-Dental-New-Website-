@@ -8,6 +8,9 @@
  *      both directions (open on the 15th, opening soon on the 16th).
  *   3. The waitlist is gone (v1.5.0) in every case: no form, no link to it, and the word only in the privacy policy.
  *
+ *   4. The practice is open (v1.6.0): no countdown or opening wording left in the open site, in the text, the
+ *      head or the structured data, and the countdown gone in opening-soon mode too.
+ *
  *   npm run qa:switches
  */
 import { spawnSync } from 'node:child_process'
@@ -55,7 +58,7 @@ const BOOKED = /<a [^>]*\bdata-book\b[^>]*>([^<]*)<\/a>/g
 const mainOf = (html: string) => /<main[\s\S]*<\/main>/.exec(html)?.[0] ?? ''
 const headerOf = (html: string) => html.slice(0, html.indexOf('<main'))
 const visible = (h: string) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ')
-const BOOKINGS_ON = 106
+const BOOKINGS_ON = 105 // 106 until v1.6.0 took the home page countdown and its button away
 
 for (const s of states) {
   const pages = out.get(key(s))
@@ -99,6 +102,13 @@ for (const s of states) {
   if (s.onlineBooking && booked !== BOOKINGS_ON) fail(`expected ${BOOKINGS_ON} booking buttons to the portal, got ${booked}`)
   if (!s.onlineBooking && booked !== 0) fail(`expected no portal links, got ${booked}`)
   console.log(`  ${booked} buttons open the portal${s.onlineBooking ? '' : ' (all go to the contact page)'}, email ${s.emailActive ? 'shown' : 'hidden on all pages'}`)
+}
+
+// the practice is open (v1.6.0): nothing about opening left anywhere in the page source
+const OPENING = /countdown is on|opening soon|opening day|opening (?:on|in|for|\d)|from opening|doors open|fitting out|fit-out|we (?:will )?open (?:on|in)|opens (?:on|in)|will be opening|once we open|before we open\b|when we open|until we open|new dental practice coming|coming soon|founding patients|expression of interest|register your interest|being set up|will the practice|December 2026/i
+for (const [id, pages] of out) for (const [f, html] of pages) {
+  if (f === 'index.html' && /id="opening"|class="[^"]*\btimeline\b/.test(html)) fail(`${id} ${f}: the countdown section is back`)
+  if (id[0] === '0') { const m = OPENING.exec(html); if (m) fail(`${id} ${f}: opening wording left: "${html.slice(Math.max(0, m.index - 40), m.index + 60).replace(/\s+/g, ' ')}"`) }
 }
 
 // each switch changes only its own thing

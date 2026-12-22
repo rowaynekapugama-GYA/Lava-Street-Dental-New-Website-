@@ -13,9 +13,10 @@ import { DEFAULTS, mergeSettings } from '../src/lib/site'
 import { bookingLink } from '../src/lib/staticSite'
 import { settingsFileFromGlobal } from '../src/sitekit/sync'
 import type { Part } from '../src/lib/parts'
-import { isIsoDay, longDay, openingState } from '../src/lib/opening'
+import { isIsoDay, longDay, melbourneToday, openingState } from '../src/lib/opening'
 import { V150, applyV150, type PageModel } from '../src/sitekit/fixes/v150'
 import { TEAM_PHOTOS, applyTeamPhotos } from '../src/sitekit/fixes/v151'
+import { OPEN_PAGES, applyOpen, type OpenPageModel } from '../src/sitekit/fixes/v160'
 import { builtInKey } from '../src/sitekit/sync'
 import path from 'node:path'
 import fs from 'node:fs'
@@ -321,6 +322,44 @@ async function applyTeamPhotosFix(payload: P) {
   for (const p of TEAM_PHOTOS) console.log(`[content-fixes] Team photos, ${p.who}: ${(seen.get(p.who) ?? ['no page shows this person\'s photo, nothing to do']).join('; ')}`)
 }
 
+// ---------------------------------------------------------------- v1.6.0 (22 Dec 2026): the practice is open
+
+/**
+ * The old "opening soon" switch (preOpening) off, once, and only while it is on. Opening mode and the opening
+ * day are left alone: from 16 December 2026 they already say open.
+ */
+async function applyPreOpeningOff(payload: P) {
+  await onceOnly(payload, 'v160-pre-opening-off', async () => {
+    const g = (await payload.findGlobal({ slug: 'site-settings', depth: 0, overrideAccess: true })) as { preOpening?: boolean | null }
+    if (g?.preOpening === false) return '[content-fixes] Practice open: pre-opening was already off in Site Settings, nothing changed'
+    if (g?.preOpening !== true) return '[content-fixes] Practice open: pre-opening was never saved in Site Settings, so site.config.mjs decides (off)'
+    await payload.updateGlobal({ slug: 'site-settings', data: { preOpening: false } as never, ...quiet })
+    return '[content-fixes] Practice open: pre-opening switched off in Site Settings (was on)'
+  }, '[content-fixes] Practice open: the v1.6.0 pre-opening switch-off has already run, Site Settings left as it is')
+}
+
+/**
+ * The countdown and the opening wording off the pages (src/sitekit/fixes/v160.ts). Only where the old wording
+ * still stands exactly; what is replaced is kept with the page in the dashboard, under `history`.
+ */
+async function applyPracticeOpen(payload: P) {
+  let changed = 0
+  for (const slug of OPEN_PAGES) {
+    const found = await payload.find({ collection: 'pages', where: { pageSlug: { equals: slug } }, limit: 1, depth: 0, overrideAccess: true })
+    const doc = found.docs[0] as unknown as { id: number | string; model?: string | null } | undefined
+    if (!doc?.model) { console.log(`[content-fixes] Practice open: page ${slug} is not in the dashboard, nothing to do`); continue }
+    const model = JSON.parse(doc.model) as OpenPageModel
+    const r = applyOpen(slug, model, melbourneToday())
+    if (r.done.length) {
+      await payload.update({ collection: 'pages', id: doc.id, data: { model: JSON.stringify(model) } as never, ...quiet })
+      changed++
+      console.log(`[content-fixes] Practice open, ${slug}: ${r.done.join('; ')}`)
+    }
+    for (const sk of r.skipped) console.log(`[content-fixes] Practice open, ${slug}: NOT CHANGED: ${sk}`)
+  }
+  if (!changed) console.log('[content-fixes] Practice open: nothing left to change (any line listed as NOT CHANGED above keeps its dashboard wording)')
+}
+
 async function main() {
   const payload = await getPayload({ config })
   const status = (await payload.findGlobal({ slug: 'site-status', depth: 0, overrideAccess: true })) as { imported?: boolean }
@@ -335,8 +374,10 @@ async function main() {
   await applyBookingLink(payload)
   await applyStaffBios(payload)
   await hideTeamPortraitBox(payload)
+  await applyPreOpeningOff(payload)
   await applyOpeningDay(payload)
   await applyWaitlistRemoval(payload)
+  await applyPracticeOpen(payload)
   await applyBlogOn(payload)
   await applyTeamPhotosFix(payload)
   await countWaitlistSignups(payload)

@@ -80,7 +80,7 @@
      "id": "f2",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "Lava Street Dental is a dental practice at {{addressLine}}, Australia, opening on 16 December 2026. In this policy, “we”, “us” and “our” mean Lava Street Dental."
+     "value": "Lava Street Dental is a dental practice at {{addressLine}}, Australia. In this policy, “we”, “us” and “our” mean Lava Street Dental."
     },
     {
      "id": "f3",
@@ -122,13 +122,13 @@
      "id": "f9",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "<strong>Before we open.</strong> When you join our waitlist we collect your first and last name, email address, mobile number if you choose to give it, and your agreement to be contacted. When you use our contact form we also collect your message. Please do not include health information in website forms; we will talk to you about anything clinical directly."
+     "value": "<strong>Before we opened.</strong> When you joined our waitlist we collected your first and last name, email address, mobile number if you chose to give it, and your agreement to be contacted. When you use our contact form we also collect your message. Please do not include health information in website forms; we will talk to you about anything clinical directly."
     },
     {
      "id": "f10",
      "label": "Paragraph",
      "type": "richtext",
-     "value": "<strong>Once we open.</strong> To provide dental care we collect:"
+     "value": "To provide dental care we collect:"
     },
     {
      "id": "f11",

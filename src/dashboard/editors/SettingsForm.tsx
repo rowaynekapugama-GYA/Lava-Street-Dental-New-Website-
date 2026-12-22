@@ -139,7 +139,7 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
 
       {tab === 'details' ? (
         <>
-          <Panel id="details" title="Practice details" intro="These fill in everywhere they appear: the header phone, every call button, the opening timeline, the footer's Visit column, the contact page and the business details Google reads. Leave a detail empty to hide it on the website.">
+          <Panel id="details" title="Practice details" intro="These fill in everywhere they appear: the header phone, every call button, the footer's Visit column, the contact page and the business details Google reads. Leave a detail empty to hide it on the website.">
             <TextInput id="name" label="Practice name" value={s.name} onChange={(v) => set({ name: v })} />
             <div className="grid-2" style={{ gap: 14 }}>
               <TextInput id="phone" label="Phone" value={s.phone} onChange={(v) => set({ phone: v })} placeholder="03 5208 9006"
@@ -160,11 +160,9 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
               help="Kept for a directions link. The contact page map is drawn from the street address." />
           </Panel>
 
-          <Panel id="opening" title="Opening hours and opening date">
+          <Panel id="opening" title="Opening hours">
             <Lines id="hours" label="Opening hours" value={s.hours} onChange={(v) => set({ hours: v })} placeholder="Monday to Thursday: 8:30am to 5:30pm"
               help={ph(s.hours, 'One line each, exactly as they should read on the website. Shown in the footer and on the contact page.')} />
-            <TextInput id="openingDate" label="Opening date" value={s.openingDate} onChange={(v) => set({ openingDate: v })} placeholder="December 2026"
-              help={ph(s.openingDate, 'The words shown at the top of the home page and in the opening timeline, for example 16 December 2026. While empty they say "Opening soon".')} />
             <p className="help">{opening.preOpening
               ? `The website shows its opening-soon wording now${opening.day && opening.mode === 'auto' ? ` and switches to its open-practice wording by itself on ${longDay(opening.day)}` : ''}.`
               : 'The website shows its open-practice wording.'} GYA looks after this (Site Settings, GYA tab).</p>
@@ -199,7 +197,7 @@ export function SettingsForm({ initial, isAdmin, brand }: { initial: SettingsSta
                 <div className="help">Automatic: opening-soon wording until the opening day, open-practice wording from that day (Melbourne time). A daily check asks for a fresh build on the day, so nobody has to publish at midnight. The two set-by-hand choices win over the date either way.</div>
               </div>
               <TextInput id="openingDay" type="date" label="Opening day" value={s.openingDay} onChange={(v) => set({ openingDay: v })}
-                help={s.openingDay ? `${longDay(s.openingDay)}. Keep the opening date words on the Practice details tab in step.` : 'Empty: Automatic falls back to the old switch below.'} />
+                help={s.openingDay ? `${longDay(s.openingDay)}.` : 'Empty: Automatic falls back to the old switch below.'} />
             </div>
             <Toggle label="Opening soon, when there is no opening day" checked={s.preOpening} onChange={(v) => set({ preOpening: v })}
               help="The switch from before v1.5.0. Only used while Opening mode is Automatic and the opening day is empty. There is no waitlist any more: booking buttons open the booking portal in either mode." />

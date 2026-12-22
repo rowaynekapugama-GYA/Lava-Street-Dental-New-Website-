@@ -68,8 +68,8 @@ export default {
   // for example ["Mo-Th 08:00-17:30", "Fr 08:00-16:00"]. Leave empty to omit.
   hoursSchema: ["Mo,Tu,We,Fr 08:30-17:30", "Th 11:00-19:00"],
 
-  // Shown in the homepage hero line and the opening timeline ({{openingDate}}),
-  // as words. v1.5.0: the practice opens on Wednesday 16 December 2026.
+  // The opening date in words ({{openingDate}}). The practice opened on
+  // Wednesday 16 December 2026. Not shown on any page since v1.6.0.
   openingDate: "16 December 2026",
 
   // Opening day (v1.5.0), as a date (YYYY-MM-DD). From this day, counted in
@@ -86,11 +86,12 @@ export default {
   //   "open"  open, whatever the date (manual override).
   openingMode: "auto",
 
-  // Pre-opening mode, as before v1.5.0. Only used while openingMode is "auto"
+  // Pre-opening mode, as before v1.5.0. Off since v1.6.0: the practice opened
+  // on Wednesday 16 December 2026. Only used while openingMode is "auto"
   // and openingDay is empty. Since v1.5.0 there is no waitlist: booking
   // buttons always open the booking portal (or the contact page when online
   // booking is off), in either mode.
-  preOpening: true,
+  preOpening: false,
 
   // Payments, for the JSON-LD paymentAccepted field. The on-page wording
   // (Tyro terminal, on-the-spot health fund claiming) is in the page copy.

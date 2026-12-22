@@ -92,6 +92,8 @@ export type Page = {
   tail: string
   /** FAQ structured data as approved, used while the questions on the page are unchanged */
   faqSchema?: { literal: string; source: string }
+  /** wording a release replaced, kept in the dashboard only (v1.6.0, src/sitekit/fixes/v160.ts); never in the files or on the site */
+  history?: unknown[]
 }
 
 export type Chrome = { parts: Record<string, Pick<Part, 'key' | 'kind' | 'label' | 'fields'>> }

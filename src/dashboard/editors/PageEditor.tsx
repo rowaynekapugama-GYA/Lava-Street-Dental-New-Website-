@@ -388,7 +388,7 @@ export function PageEditor(props: PageEditorProps) {
       return { kind: 'note', title: 'Footer', body: <><p>The footer is the same on every page. Its tagline and copyright line can be clicked and changed here.</p>{details}<p>The footer links are set by GYA.</p></> }
     }
     if (link && link.closest('[data-pds]')) {
-      return { kind: 'note', title: 'Button', body: <p>This button follows the website&apos;s opening mode: it says &quot;Join the waitlist&quot; until the practice opens, then switches to booking by itself. Its words can be clicked and changed here; where it goes is set by GYA.</p> }
+      return { kind: 'note', title: 'Button', body: <p>This is a booking button: it opens the online booking portal in a new tab. Its words can be clicked and changed here; where it goes is set by GYA.</p> }
     }
     if (target.closest('form')) {
       return { kind: 'note', title: 'Waitlist form', body: <p>Sign-ups from this form arrive under <a href="/admin/waitlist">Signups</a> and by email. The button words and the line under the button can be clicked and changed here.</p> }

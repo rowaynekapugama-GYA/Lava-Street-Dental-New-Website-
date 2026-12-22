@@ -124,6 +124,11 @@ export const V150: Record<string, Op[]> = {
   ],
 }
 
+/** Lines a later release changed again: also "already done" here, so the build log stays quiet about them. */
+const LATER: Record<string, string> = {
+  'privacy-policy/s2/f2': 'Lava Street Dental is a dental practice at {{addressLine}}, Australia. In this policy, “we”, “us” and “our” mean Lava Street Dental.',
+}
+
 /** Cuts from the first `start` to the end of the first `end` after it, or null when either is missing. */
 function cut(text: string, start: string, end: string): string | null {
   const a = text.indexOf(start)
@@ -171,6 +176,8 @@ export function applyV150(slug: string, model: PageModel): Result {
       continue
     }
     const s = model.sections.find((x) => x.key === op.key)
+    // v1.6.0 took the opening timeline off the home page (src/sitekit/fixes/v160.ts)
+    if (!s && slug === 'home' && op.key === 'opening') { r.already.push(op.what); continue }
     if (!s) { r.skipped.push(`${op.what}: section ${op.key} is not on the page`); continue }
     if (op.kind === 'label') {
       if (s.label === op.from) { s.label = op.to; r.done.push(op.what) } else r.already.push(op.what)
@@ -178,7 +185,7 @@ export function applyV150(slug: string, model: PageModel): Result {
     }
     if (op.kind === 'field') {
       const f = s.fields.find((x) => x.id === op.id)
-      if (f && f.value === op.from) { f.value = op.to; r.done.push(op.what) } else if (f && f.value === op.to) r.already.push(op.what)
+      if (f && f.value === op.from) { f.value = op.to; r.done.push(op.what) } else if (f && (f.value === op.to || f.value === LATER[`${slug}/${op.key}/${op.id}`])) r.already.push(op.what)
       else r.skipped.push(`${op.what}: changed in the dashboard, left as it is. It reads: ${f ? plainWords(f.value) || '(empty)' : '(missing)'}`)
       continue
     }
